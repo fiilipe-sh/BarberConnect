@@ -1,0 +1,2 @@
+class InformacaoBarbearia < ApplicationRecord
+end

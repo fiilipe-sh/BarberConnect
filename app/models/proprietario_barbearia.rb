@@ -1,0 +1,2 @@
+class ProprietarioBarbearia < ApplicationRecord
+end

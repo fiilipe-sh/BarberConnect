@@ -1,0 +1,2 @@
+class ServicoBarbearia < ApplicationRecord
+end

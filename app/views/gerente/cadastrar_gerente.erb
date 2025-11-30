@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" sizes="250x250" href="/img/barber-connect-icon.png">
+    <title>BarberConnect - Criação de Perfil</title>
+    <script src="/_sdk/data_sdk.js"></script>
+    <script src="/_sdk/element_sdk.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="/css/cadastro_gerente.css">
+    <script defer src="/js/cadastro_gerente.js"></script>
+    <style>@view-transition { navigation: auto; }</style>
+</head>
+<body class="auth-container">
+<div class="min-h-full flex items-center justify-center p-4">
+    <div class="auth-card rounded-2xl shadow-2xl w-full max-w-4xl p-8"><!-- Header -->
+        <div class="text-center mb-8">
+            <h1 class="text-4xl font-bold text-white mb-2" id="page-title">BarberConnect</h1>
+            <p class="text-slate-300 text-lg" id="welcome-message">Configure o perfil da sua barbearia</p>
+        </div><!-- Progress Steps -->
+        <div class="flex justify-center mb-8">
+            <div class="flex space-x-4">
+                <div class="step-indicator active w-10 h-10 rounded-full flex items-center justify-center text-white font-semibold">
+                    1
+                </div>
+                <div class="step-indicator w-10 h-10 rounded-full flex items-center justify-center text-white font-semibold">
+                    2
+                </div>
+                <div class="step-indicator w-10 h-10 rounded-full flex items-center justify-center text-white font-semibold">
+                    3
+                </div>
+                <div class="step-indicator w-10 h-10 rounded-full flex items-center justify-center text-white font-semibold">
+                    4
+                </div>
+                <div class="step-indicator w-10 h-10 rounded-full flex items-center justify-center text-white font-semibold">
+                    5
+                </div>
+            </div>
+        </div><!-- Section 1: Informações Básicas -->
+        <div class="section active" id="section-1">
+            <h2 class="text-2xl font-bold text-white mb-6">Informações Básicas</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="input-group"><input type="text" id="owner-name" placeholder=" " class="w-full p-3 bg-slate-700 border border-slate-600 rounded-lg text-white focus:border-yellow-400 focus:outline-none"> <label for="owner-name">Nome Completo do Gerente</label>
+                </div>
+                <div class="input-group"><input type="text" id="barbershop-name" placeholder=" " class="w-full p-3 bg-slate-700 border border-slate-600 rounded-lg text-white focus:border-yellow-400 focus:outline-none"> <label for="barbershop-name">Nome da Barbearia</label>
+                </div>
+                <div class="md:col-span-2"><label class="block text-slate-300 mb-2">Foto de Perfil</label> <input type="file" id="profile-photo" accept="image/*" class="hidden" onchange="handleProfilePhoto(this)">
+                    <div class="image-upload rounded-lg p-8 text-center cursor-pointer" onclick="document.getElementById('profile-photo').click()">
+                        <div class="text-slate-400" id="profile-photo-preview">
+                            <svg class="mx-auto h-12 w-12 mb-4" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path>
+                            </svg>
+                            <p>Clique para adicionar foto de perfil</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="md:col-span-2 input-group"><textarea id="description" placeholder=" " rows="4" class="w-full p-3 bg-slate-700 border border-slate-600 rounded-lg text-white focus:border-yellow-400 focus:outline-none resize-none"></textarea> <label for="description">Descrição da Barbearia</label>
+                </div>
+            </div>
+            <div class="flex justify-end mt-6"><button onclick="nextSection()" class="gold-gradient px-8 py-3 rounded-lg text-black font-semibold hover:opacity-90 transition-opacity"> Próximo </button>
+            </div>
+        </div><!-- Section 2: Localização e Contato -->
+        <div class="section" id="section-2">
+            <h2 class="text-2xl font-bold text-white mb-6">Localização e Contato</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="md:col-span-2 input-group"><input type="text" id="location" placeholder=" " class="w-full p-3 bg-slate-700 border border-slate-600 rounded-lg text-white focus:border-yellow-400 focus:outline-none"> <label for="location">Endereço Completo</label>
+                </div>
+                <div class="input-group"><input type="tel" id="phone" placeholder=" " class="w-full p-3 bg-slate-700 border border-slate-600 rounded-lg text-white focus:border-yellow-400 focus:outline-none"> <label for="phone">Número de Telefone</label>
+                </div>
+                <div class="input-group"><input type="text" id="amenities" placeholder=" " class="w-full p-3 bg-slate-700 border border-slate-600 rounded-lg text-white focus:border-yellow-400 focus:outline-none"> <label for="amenities">Comodidades (separadas por vírgula)</label>
+                </div>
+                <div class="input-group"><input type="time" id="opening-hours" class="w-full p-3 bg-slate-700 border border-slate-600 rounded-lg text-white focus:border-yellow-400 focus:outline-none"> <label for="opening-hours">Horário de Abertura</label>
+                </div>
+                <div class="input-group"><input type="time" id="closing-hours" class="w-full p-3 bg-slate-700 border border-slate-600 rounded-lg text-white focus:border-yellow-400 focus:outline-none"> <label for="closing-hours">Horário de Fechamento</label>
+                </div>
+                <div class="input-group"><input type="number" id="min-price" placeholder=" " min="0" step="0.01" class="w-full p-3 bg-slate-700 border border-slate-600 rounded-lg text-white focus:border-yellow-400 focus:outline-none"> <label for="min-price">Preço Mínimo (R$)</label>
+                </div>
+                <div class="input-group"><input type="number" id="max-price" placeholder=" " min="0" step="0.01" class="w-full p-3 bg-slate-700 border border-slate-600 rounded-lg text-white focus:border-yellow-400 focus:outline-none"> <label for="max-price">Preço Máximo (R$)</label>
+                </div>
+            </div>
+            <div class="flex justify-between mt-6"><button onclick="prevSection()" class="bg-slate-600 px-8 py-3 rounded-lg text-white font-semibold hover:bg-slate-500 transition-colors"> Anterior </button> <button onclick="nextSection()" class="gold-gradient px-8 py-3 rounded-lg text-black font-semibold hover:opacity-90 transition-opacity"> Próximo </button>
+            </div>
+        </div><!-- Section 3: Serviços -->
+        <div class="section" id="section-3">
+            <h2 class="text-2xl font-bold text-white mb-6">Serviços Oferecidos</h2>
+            <div class="mb-6">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
+                    <div class="input-group"><input type="text" id="service-name" placeholder=" " class="w-full p-3 bg-slate-700 border border-slate-600 rounded-lg text-white focus:border-yellow-400 focus:outline-none"> <label for="service-name">Nome do Serviço</label>
+                    </div>
+                    <div class="input-group"><input type="text" id="service-description" placeholder=" " class="w-full p-3 bg-slate-700 border border-slate-600 rounded-lg text-white focus:border-yellow-400 focus:outline-none"> <label for="service-description">Descrição</label>
+                    </div>
+                    <div class="input-group"><input type="number" id="service-price" placeholder=" " min="0" step="0.01" class="w-full p-3 bg-slate-700 border border-slate-600 rounded-lg text-white focus:border-yellow-400 focus:outline-none"> <label for="service-price">Preço (R$)</label>
+                    </div>
+                </div><button onclick="addService()" class="gold-gradient px-6 py-2 rounded-lg text-black font-semibold hover:opacity-90 transition-opacity"> Adicionar Serviço </button>
+            </div>
+            <div id="services-list" class="space-y-3 mb-6"><!-- Services will be added here -->
+            </div>
+            <div class="flex justify-between mt-6"><button onclick="prevSection()" class="bg-slate-600 px-8 py-3 rounded-lg text-white font-semibold hover:bg-slate-500 transition-colors"> Anterior </button> <button onclick="nextSection()" class="gold-gradient px-8 py-3 rounded-lg text-black font-semibold hover:opacity-90 transition-opacity"> Próximo </button>
+            </div>
+        </div><!-- Section 4: Barbeiros -->
+        <div class="section" id="section-4">
+            <h2 class="text-2xl font-bold text-white mb-6">Equipe de Barbeiros</h2>
+            <div class="mb-6">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                    <div class="input-group"><input type="text" id="barber-name" placeholder=" " class="w-full p-3 bg-slate-700 border border-slate-600 rounded-lg text-white focus:border-yellow-400 focus:outline-none"> <label for="barber-name">Nome do Barbeiro</label>
+                    </div>
+                    <div><label class="block text-slate-300 mb-2">Foto do Barbeiro</label> <input type="file" id="barber-photo" accept="image/*" class="hidden" onchange="handleBarberPhoto(this)">
+                        <div class="image-upload rounded-lg p-4 text-center cursor-pointer" onclick="document.getElementById('barber-photo').click()">
+                            <div class="text-slate-400" id="barber-photo-preview">
+                                <svg class="mx-auto h-8 w-8 mb-2" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path>
+                                </svg>
+                                <p class="text-sm">Adicionar foto</p>
+                            </div>
+                        </div>
+                    </div>
+                </div><button onclick="addBarber()" class="gold-gradient px-6 py-2 rounded-lg text-black font-semibold hover:opacity-90 transition-opacity"> Adicionar Barbeiro </button>
+            </div>
+            <div id="barbers-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mb-6"><!-- Barbers will be added here -->
+            </div>
+            <div class="flex justify-between mt-6"><button onclick="prevSection()" class="bg-slate-600 px-8 py-3 rounded-lg text-white font-semibold hover:bg-slate-500 transition-colors"> Anterior </button> <button onclick="nextSection()" class="gold-gradient px-8 py-3 rounded-lg text-black font-semibold hover:opacity-90 transition-opacity"> Próximo </button>
+            </div>
+        </div><!-- Section 5: Produtos -->
+        <div class="section" id="section-5">
+            <h2 class="text-2xl font-bold text-white mb-6">Produtos da Loja</h2>
+            <div class="mb-6">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                    <div class="input-group"><input type="text" id="product-name" placeholder=" " class="w-full p-3 bg-slate-700 border border-slate-600 rounded-lg text-white focus:border-yellow-400 focus:outline-none"> <label for="product-name">Nome do Produto</label>
+                    </div>
+                    <div class="input-group"><input type="number" id="product-price" placeholder=" " min="0" step="0.01" class="w-full p-3 bg-slate-700 border border-slate-600 rounded-lg text-white focus:border-yellow-400 focus:outline-none"> <label for="product-price">Preço (R$)</label>
+                    </div>
+                    <div class="md:col-span-2 input-group"><input type="text" id="product-description" placeholder=" " class="w-full p-3 bg-slate-700 border border-slate-600 rounded-lg text-white focus:border-yellow-400 focus:outline-none"> <label for="product-description">Descrição do Produto</label>
+                    </div>
+                    <div class="md:col-span-2"><label class="block text-slate-300 mb-2">Foto do Produto</label> <input type="file" id="product-photo" accept="image/*" class="hidden" onchange="handleProductPhoto(this)">
+                        <div class="image-upload rounded-lg p-6 text-center cursor-pointer" onclick="document.getElementById('product-photo').click()">
+                            <div class="text-slate-400" id="product-photo-preview">
+                                <svg class="mx-auto h-10 w-10 mb-3" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path>
+                                </svg>
+                                <p>Adicionar foto do produto</p>
+                            </div>
+                        </div>
+                    </div>
+                </div><button onclick="addProduct()" class="gold-gradient px-6 py-2 rounded-lg text-black font-semibold hover:opacity-90 transition-opacity"> Adicionar Produto </button>
+            </div>
+            <div id="products-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mb-6"><!-- Products will be added here -->
+            </div>
+            <button onclick="saveProfile(); window.location.href='/home1';"
+                    class="gold-gradient px-8 py-3 rounded-lg text-black font-semibold hover:opacity-90 transition-opacity"
+                    id="save-btn">
+                Salvar Perfil
+            </button>
+
+        </div>
+        </div>
+    </div>
+</div><!-- Notification -->
+<div id="notification" class="notification"><span id="notification-text"></span>
+</div>
+</body>
+</html>

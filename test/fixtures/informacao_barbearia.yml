@@ -1,0 +1,27 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  nome_completo_gerente: MyString
+  nome_da_barbearia: MyString
+  foto_de_perfil_barbearia: MyString
+  descricao_da_barbearia: MyString
+  endereco_da_barbearia: MyString
+  telefone_da_barbearia: MyString
+  comodidades_da_barbearia: MyString
+  horario_de_abertura: MyString
+  horario_de_fechamento: MyString
+  preco_maximo: 1.5
+  preco_minimo: 1.5
+
+two:
+  nome_completo_gerente: MyString
+  nome_da_barbearia: MyString
+  foto_de_perfil_barbearia: MyString
+  descricao_da_barbearia: MyString
+  endereco_da_barbearia: MyString
+  telefone_da_barbearia: MyString
+  comodidades_da_barbearia: MyString
+  horario_de_abertura: MyString
+  horario_de_fechamento: MyString
+  preco_maximo: 1.5
+  preco_minimo: 1.5

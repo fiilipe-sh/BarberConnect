@@ -1,0 +1,1088 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BarberConnect - Dashboard Gerente</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            box-sizing: border-box;
+        }
+
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 16px 24px;
+            background: #1f2937;
+            border: 1px solid #374151;
+            border-radius: 8px;
+            color: white;
+            z-index: 1000;
+            transform: translateX(400px);
+            transition: transform 0.3s ease;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+        }
+
+        .notification.show {
+            transform: translateX(0);
+        }
+
+        .notification.success {
+            border-left: 4px solid #fbbf24;
+        }
+
+        .notification.error {
+            border-left: 4px solid #ef4444;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 999;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal.show {
+            display: flex;
+        }
+
+        .modal-content {
+            background: #1f2937;
+            border: 1px solid #374151;
+            border-radius: 16px;
+            max-width: 500px;
+            width: 100%;
+            max-height: 90%;
+            overflow-y: auto;
+        }
+
+        .stat-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 30px rgba(251, 191, 36, 0.15);
+        }
+
+        .service-card {
+            transition: all 0.3s ease;
+        }
+
+        .service-card:hover {
+            transform: translateX(4px);
+            border-color: #fbbf24;
+        }
+    </style>
+    <style>@view-transition { navigation: auto; }</style>
+    <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+    <script src="/_sdk/element_sdk.js" type="text/javascript"></script>
+</head>
+<body class="bg-gray-900 text-white min-h-full"><!-- Notification -->
+<div id="notification" class="notification"></div><!-- Add/Edit Service Modal -->
+<div id="addServiceModal" class="modal">
+    <div class="modal-content">
+        <div class="p-6 border-b border-gray-700">
+            <div class="flex items-center justify-between">
+                <h3 id="serviceModalTitle" class="text-xl font-bold text-white">Adicionar Novo Serviço</h3><button onclick="closeModal('addServiceModal')" class="text-gray-400 hover:text-white text-2xl"> <i class="fas fa-times"></i> </button>
+            </div>
+        </div>
+        <form onsubmit="saveService(event)" class="p-6"><input type="hidden" id="serviceId">
+            <div class="space-y-4">
+                <div><label for="serviceName" class="block text-sm font-medium text-gray-300 mb-2">Nome do Serviço</label> <input type="text" id="serviceName" required class="w-full px-4 py-3 bg-gray-800 border border-gray-700 rounded-lg text-white focus:outline-none focus:border-yellow-400">
+                </div>
+                <div><label for="servicePrice" class="block text-sm font-medium text-gray-300 mb-2">Preço (R$)</label> <input type="number" id="servicePrice" step="0.01" required class="w-full px-4 py-3 bg-gray-800 border border-gray-700 rounded-lg text-white focus:outline-none focus:border-yellow-400">
+                </div>
+                <div><label for="serviceDuration" class="block text-sm font-medium text-gray-300 mb-2">Duração (minutos)</label> <input type="number" id="serviceDuration" required class="w-full px-4 py-3 bg-gray-800 border border-gray-700 rounded-lg text-white focus:outline-none focus:border-yellow-400">
+                </div>
+                <div><label for="serviceDescription" class="block text-sm font-medium text-gray-300 mb-2">Descrição</label> <textarea id="serviceDescription" rows="3" class="w-full px-4 py-3 bg-gray-800 border border-gray-700 rounded-lg text-white focus:outline-none focus:border-yellow-400"></textarea>
+                </div>
+            </div>
+            <div class="flex gap-3 mt-6"><button type="button" onclick="closeModal('addServiceModal')" class="flex-1 px-4 py-3 bg-gray-700 text-white font-semibold rounded-lg hover:bg-gray-600 transition-colors"> Cancelar </button> <button type="submit" id="serviceSubmitBtn" class="flex-1 px-4 py-3 bg-yellow-400 text-black font-semibold rounded-lg hover:bg-yellow-500 transition-colors"> Adicionar </button>
+            </div>
+        </form>
+    </div>
+</div><!-- Add Barber Modal -->
+<div id="addBarberModal" class="modal">
+    <div class="modal-content">
+        <div class="p-6 border-b border-gray-700">
+            <div class="flex items-center justify-between">
+                <h3 class="text-xl font-bold text-white">Adicionar Novo Barbeiro</h3><button onclick="closeModal('addBarberModal')" class="text-gray-400 hover:text-white text-2xl"> <i class="fas fa-times"></i> </button>
+            </div>
+        </div>
+        <form onsubmit="addBarber(event)" class="p-6">
+            <div class="space-y-4">
+                <div class="flex justify-center mb-4">
+                    <div class="relative">
+                        <div class="w-24 h-24 bg-yellow-400 rounded-full flex items-center justify-center font-bold text-black text-3xl overflow-hidden" id="barberPhotoPreview"><i class="fas fa-user"></i>
+                        </div><label for="barberPhoto" class="absolute bottom-0 right-0 w-8 h-8 bg-gray-700 rounded-full flex items-center justify-center cursor-pointer hover:bg-gray-600 transition-colors"> <i class="fas fa-camera text-yellow-400 text-sm"></i> </label> <input type="file" id="barberPhoto" accept="image/*" onchange="previewBarberPhoto(event)" class="hidden">
+                    </div>
+                </div>
+                <div><label for="barberName" class="block text-sm font-medium text-gray-300 mb-2">Nome Completo</label> <input type="text" id="barberName" required class="w-full px-4 py-3 bg-gray-800 border border-gray-700 rounded-lg text-white focus:outline-none focus:border-yellow-400">
+                </div>
+                <div><label for="barberPhone" class="block text-sm font-medium text-gray-300 mb-2">Telefone</label> <input type="tel" id="barberPhone" required class="w-full px-4 py-3 bg-gray-800 border border-gray-700 rounded-lg text-white focus:outline-none focus:border-yellow-400">
+                </div>
+                <div><label for="barberEmail" class="block text-sm font-medium text-gray-300 mb-2">E-mail</label> <input type="email" id="barberEmail" class="w-full px-4 py-3 bg-gray-800 border border-gray-700 rounded-lg text-white focus:outline-none focus:border-yellow-400">
+                </div>
+                <div><label for="barberSpecialty" class="block text-sm font-medium text-gray-300 mb-2">Especialidade</label> <select id="barberSpecialty" class="w-full px-4 py-3 bg-gray-800 border border-gray-700 rounded-lg text-white focus:outline-none focus:border-yellow-400"> <option>Cortes Clássicos</option> <option>Barba</option> <option>Cortes Modernos</option> <option>Design de Barba</option> <option>Degradê</option> <option>Todos os Serviços</option> </select>
+                </div>
+                <div><label for="barberBio" class="block text-sm font-medium text-gray-300 mb-2">Bio / Descrição</label> <textarea id="barberBio" rows="3" class="w-full px-4 py-3 bg-gray-800 border border-gray-700 rounded-lg text-white focus:outline-none focus:border-yellow-400" placeholder="Ex: 5 anos de experiência em cortes modernos..."></textarea>
+                </div>
+            </div>
+            <div class="flex gap-3 mt-6"><button type="button" onclick="closeModal('addBarberModal')" class="flex-1 px-4 py-3 bg-gray-700 text-white font-semibold rounded-lg hover:bg-gray-600 transition-colors"> Cancelar </button> <button type="submit" class="flex-1 px-4 py-3 bg-yellow-400 text-black font-semibold rounded-lg hover:bg-yellow-500 transition-colors"> Adicionar </button>
+            </div>
+        </form>
+    </div>
+</div><!-- Add Product Modal -->
+<div id="addProductModal" class="modal">
+    <div class="modal-content">
+        <div class="p-6 border-b border-gray-700">
+            <div class="flex items-center justify-between">
+                <h3 class="text-xl font-bold text-white">Adicionar Novo Produto</h3><button onclick="closeModal('addProductModal')" class="text-gray-400 hover:text-white text-2xl"> <i class="fas fa-times"></i> </button>
+            </div>
+        </div>
+        <form onsubmit="addProduct(event)" class="p-6">
+            <div class="space-y-4">
+                <div><label for="productName" class="block text-sm font-medium text-gray-300 mb-2">Nome do Produto</label> <input type="text" id="productName" required class="w-full px-4 py-3 bg-gray-800 border border-gray-700 rounded-lg text-white focus:outline-none focus:border-yellow-400">
+                </div>
+                <div><label for="productPrice" class="block text-sm font-medium text-gray-300 mb-2">Preço (R$)</label> <input type="number" id="productPrice" step="0.01" required class="w-full px-4 py-3 bg-gray-800 border border-gray-700 rounded-lg text-white focus:outline-none focus:border-yellow-400">
+                </div>
+                <div><label for="productStock" class="block text-sm font-medium text-gray-300 mb-2">Estoque</label> <input type="number" id="productStock" required class="w-full px-4 py-3 bg-gray-800 border border-gray-700 rounded-lg text-white focus:outline-none focus:border-yellow-400">
+                </div>
+                <div><label for="productCategory" class="block text-sm font-medium text-gray-300 mb-2">Categoria</label> <select id="productCategory" class="w-full px-4 py-3 bg-gray-800 border border-gray-700 rounded-lg text-white focus:outline-none focus:border-yellow-400"> <option>Pomada</option> <option>Shampoo</option> <option>Cera</option> <option>Óleo para Barba</option> <option>Outros</option> </select>
+                </div>
+                <div><label for="productImage" class="block text-sm font-medium text-gray-300 mb-2">Imagem do Produto</label> <input type="file" id="productImage" accept="image/*" onchange="previewImage(event)" class="w-full px-4 py-3 bg-gray-800 border border-gray-700 rounded-lg text-white focus:outline-none focus:border-yellow-400 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-sm file:font-semibold file:bg-yellow-400 file:text-black hover:file:bg-yellow-500">
+                    <div id="imagePreview" class="mt-3 hidden"><img id="previewImg" src="" alt="Preview" class="w-full h-40 object-cover rounded-lg border border-gray-700">
+                    </div>
+                </div>
+                <div><label for="productDescription" class="block text-sm font-medium text-gray-300 mb-2">Descrição</label> <textarea id="productDescription" rows="3" class="w-full px-4 py-3 bg-gray-800 border border-gray-700 rounded-lg text-white focus:outline-none focus:border-yellow-400"></textarea>
+                </div>
+            </div>
+            <div class="flex gap-3 mt-6"><button type="button" onclick="closeModal('addProductModal')" class="flex-1 px-4 py-3 bg-gray-700 text-white font-semibold rounded-lg hover:bg-gray-600 transition-colors"> Cancelar </button> <button type="submit" class="flex-1 px-4 py-3 bg-yellow-400 text-black font-semibold rounded-lg hover:bg-yellow-500 transition-colors"> Adicionar </button>
+            </div>
+        </form>
+    </div>
+</div><!-- Header -->
+<header class="bg-gray-800/50 backdrop-blur-md border-b border-gray-700/50 sticky top-0 z-50">
+    <div class="container mx-auto px-4 py-3">
+        <div class="flex items-center justify-between">
+            <div class="flex items-center space-x-3"><button onclick="toggleSidebar()" class="lg:hidden text-yellow-400 hover:text-yellow-300 text-xl mr-3"> <i class="fas fa-bars"></i> </button>
+                <div class="w-10 h-10 bg-yellow-400 rounded-lg flex items-center justify-center"><i class="fas fa-cut text-black text-lg"></i>
+                </div>
+                <div>
+                    <h1 class="text-xl font-bold text-white">BarberConnect Manager</h1>
+                    <p class="text-xs text-gray-400">Barbearia Premium</p>
+                </div>
+            </div>
+            <div class="flex items-center space-x-4">
+                <div class="hidden md:flex items-center space-x-3">
+                    <div class="w-8 h-8 bg-yellow-400 rounded-full flex items-center justify-center font-bold text-black text-sm">
+                        GP
+                    </div>
+                    <div>
+                        <p class="text-sm font-semibold">Gerente Premium</p>
+                        <p class="text-xs text-gray-400">Administrador</p>
+                    </div>
+                </div><button onclick="toggleMenu()" class="text-yellow-400 hover:text-yellow-300 text-lg transition-colors"> <i class="fas fa-ellipsis-v"></i> </button>
+                <div id="dropdownMenu" class="hidden absolute right-4 top-16 bg-gray-800 border border-gray-700 rounded-lg shadow-lg w-48"><a href="#" class="block px-4 py-3 text-gray-300 hover:bg-gray-700 hover:text-yellow-400 transition-colors rounded-t-lg"> <i class="fas fa-cog mr-2"></i> Configurações </a> <button onclick="showSection('barbershop', this); toggleMenu();" class="w-full text-left px-4 py-3 text-gray-300 hover:bg-gray-700 hover:text-yellow-400 transition-colors"> <i class="fas fa-store mr-2"></i> Minha Barbearia </button> <button onclick="logout()" class="w-full text-left px-4 py-3 text-red-400 hover:bg-gray-700 transition-colors rounded-b-lg"> <i class="fas fa-sign-out-alt mr-2"></i> Sair </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</header><!-- Sidebar + Main Content -->
+<div class="flex"><!-- Sidebar -->
+    <aside id="sidebar" class="fixed lg:sticky top-0 left-0 h-full lg:h-auto w-64 bg-gray-800 border-r border-gray-700 transform -translate-x-full lg:translate-x-0 transition-transform duration-300 z-40 overflow-y-auto">
+        <div class="p-6">
+            <nav class="space-y-2"><button onclick="showSection('dashboard', this)" class="nav-item w-full flex items-center space-x-3 px-4 py-3 rounded-lg text-left transition-colors bg-yellow-400 text-black"> <i class="fas fa-chart-line text-lg w-5"></i> <span class="font-semibold">Dashboard</span> </button> <button onclick="showSection('services', this)" class="nav-item w-full flex items-center space-x-3 px-4 py-3 rounded-lg text-left transition-colors text-gray-300 hover:bg-gray-700 hover:text-yellow-400"> <i class="fas fa-cut text-lg w-5"></i> <span class="font-semibold">Serviços</span> </button> <button onclick="showSection('products', this)" class="nav-item w-full flex items-center space-x-3 px-4 py-3 rounded-lg text-left transition-colors text-gray-300 hover:bg-gray-700 hover:text-yellow-400"> <i class="fas fa-box text-lg w-5"></i> <span class="font-semibold">Produtos</span> </button> <button onclick="showSection('appointments', this)" class="nav-item w-full flex items-center space-x-3 px-4 py-3 rounded-lg text-left transition-colors text-gray-300 hover:bg-gray-700 hover:text-yellow-400"> <i class="fas fa-calendar-alt text-lg w-5"></i> <span class="font-semibold">Agendamentos</span> </button> <button onclick="showSection('barbers', this)" class="nav-item w-full flex items-center space-x-3 px-4 py-3 rounded-lg text-left transition-colors text-gray-300 hover:bg-gray-700 hover:text-yellow-400"> <i class="fas fa-users text-lg w-5"></i> <span class="font-semibold">Barbeiros</span> </button> <button onclick="showSection('finance', this)" class="nav-item w-full flex items-center space-x-3 px-4 py-3 rounded-lg text-left transition-colors text-gray-300 hover:bg-gray-700 hover:text-yellow-400"> <i class="fas fa-dollar-sign text-lg w-5"></i> <span class="font-semibold">Financeiro</span> </button>
+            </nav>
+        </div>
+    </aside><!-- Overlay for mobile -->
+    <div id="sidebarOverlay" class="fixed inset-0 bg-black bg-opacity-50 z-30 hidden lg:hidden" onclick="toggleSidebar()"></div><!-- Main Content -->
+    <main class="flex-1 p-4 lg:p-8 w-full"><!-- DASHBOARD SECTION -->
+        <section id="dashboardSection" class="content-section"><!-- Dashboard Overview -->
+            <div class="mb-8">
+                <h2 class="text-3xl font-bold mb-2">Dashboard</h2>
+                <p class="text-gray-400">Bem-vindo de volta! Aqui está um resumo do seu negócio.</p>
+            </div><!-- Barbershop Quick Info Card -->
+            <div class="bg-gradient-to-r from-gray-800 to-gray-900 border border-gray-700 rounded-xl p-6 mb-8">
+                <div class="flex flex-col md:flex-row items-center gap-6">
+                    <div class="w-20 h-20 bg-yellow-400 rounded-2xl flex items-center justify-center overflow-hidden flex-shrink-0"><i class="fas fa-cut text-black text-3xl" id="dashLogoIcon"></i> <img id="dashLogoPreview" src="" alt="Logo" class="w-full h-full object-cover hidden">
+                    </div>
+                    <div class="flex-1 text-center md:text-left">
+                        <h3 class="text-2xl font-bold text-white mb-1" id="dashBarbershopName">Barbearia Premium</h3>
+                        <p class="text-gray-400 mb-2" id="dashBarbershopBio">Uma barbearia moderna e sofisticada</p>
+                        <div class="flex flex-wrap gap-3 justify-center md:justify-start text-sm"><span class="text-yellow-400"><i class="fas fa-phone mr-1"></i><span id="dashBarbershopPhone">(11) 98765-4321</span></span> <span class="text-gray-400">•</span> <span class="text-yellow-400"><i class="fas fa-map-marker-alt mr-1"></i><span id="dashBarbershopAddress">Rua das Flores, 123</span></span>
+                        </div>
+                    </div><button onclick="showSection('barbershop', document.querySelector('[onclick*=barbershop]'))" class="px-6 py-3 bg-yellow-400 text-black font-semibold rounded-lg hover:bg-yellow-500 transition-colors whitespace-nowrap"> <i class="fas fa-edit mr-2"></i> Editar Perfil </button>
+                </div>
+            </div><!-- Stats Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                <div class="stat-card bg-gray-800 border border-gray-700 rounded-xl p-6">
+                    <div class="flex items-center justify-between mb-3">
+                        <div class="w-12 h-12 bg-green-500/20 rounded-lg flex items-center justify-center"><i class="fas fa-dollar-sign text-green-400 text-xl"></i>
+                        </div><span class="text-xs font-semibold px-2 py-1 bg-green-500/20 text-green-400 rounded">+12%</span>
+                    </div>
+                    <h3 class="text-gray-400 text-sm mb-1">Saldo Total</h3>
+                    <p class="text-3xl font-bold text-white">R$ 15.847,00</p>
+                    <p class="text-xs text-gray-500 mt-2">Atualizado agora</p>
+                </div>
+                <div class="stat-card bg-gray-800 border border-gray-700 rounded-xl p-6">
+                    <div class="flex items-center justify-between mb-3">
+                        <div class="w-12 h-12 bg-yellow-400/20 rounded-lg flex items-center justify-center"><i class="fas fa-calendar-check text-yellow-400 text-xl"></i>
+                        </div><span class="text-xs font-semibold px-2 py-1 bg-yellow-400/20 text-yellow-400 rounded">Hoje</span>
+                    </div>
+                    <h3 class="text-gray-400 text-sm mb-1">Agendamentos</h3>
+                    <p class="text-3xl font-bold text-white">23</p>
+                    <p class="text-xs text-gray-500 mt-2">15 concluídos, 8 pendentes</p>
+                </div>
+                <div class="stat-card bg-gray-800 border border-gray-700 rounded-xl p-6">
+                    <div class="flex items-center justify-between mb-3">
+                        <div class="w-12 h-12 bg-blue-500/20 rounded-lg flex items-center justify-center"><i class="fas fa-users text-blue-400 text-xl"></i>
+                        </div><span class="text-xs font-semibold px-2 py-1 bg-blue-500/20 text-blue-400 rounded">+8</span>
+                    </div>
+                    <h3 class="text-gray-400 text-sm mb-1">Clientes Ativos</h3>
+                    <p class="text-3xl font-bold text-white">1.284</p>
+                    <p class="text-xs text-gray-500 mt-2">Novos esta semana</p>
+                </div>
+                <div class="stat-card bg-gray-800 border border-gray-700 rounded-xl p-6">
+                    <div class="flex items-center justify-between mb-3">
+                        <div class="w-12 h-12 bg-purple-500/20 rounded-lg flex items-center justify-center"><i class="fas fa-star text-purple-400 text-xl"></i>
+                        </div><span class="text-xs font-semibold px-2 py-1 bg-purple-500/20 text-purple-400 rounded">4.9</span>
+                    </div>
+                    <h3 class="text-gray-400 text-sm mb-1">Avaliação Média</h3>
+                    <p class="text-3xl font-bold text-white">4.9/5.0</p>
+                    <p class="text-xs text-gray-500 mt-2">348 avaliações</p>
+                </div>
+            </div>
+        </section><!-- SERVICES SECTION -->
+        <section id="servicesSection" class="content-section hidden">
+            <div class="mb-8">
+                <div class="flex items-center justify-between mb-6">
+                    <div>
+                        <h3 class="text-2xl font-bold mb-1">Serviços Cadastrados</h3>
+                        <p class="text-gray-400 text-sm">Gerencie os serviços oferecidos na sua barbearia</p>
+                    </div><button onclick="openServiceModal()" class="px-6 py-3 bg-yellow-400 text-black font-semibold rounded-lg hover:bg-yellow-500 transition-colors"> <i class="fas fa-plus mr-2"></i> Adicionar Serviço </button>
+                </div>
+                <div id="servicesList" class="grid grid-cols-1 lg:grid-cols-2 gap-4"><!-- Services will be rendered here -->
+                </div>
+            </div>
+        </section><!-- PRODUCTS SECTION -->
+        <section id="productsSection" class="content-section hidden">
+            <div class="mb-8">
+                <div class="flex items-center justify-between mb-6">
+                    <div>
+                        <h3 class="text-2xl font-bold mb-1">Produtos Cadastrados</h3>
+                        <p class="text-gray-400 text-sm">Gerencie os produtos dispon��veis na sua barbearia</p>
+                    </div><button onclick="openModal('addProductModal')" class="px-6 py-3 bg-yellow-400 text-black font-semibold rounded-lg hover:bg-yellow-500 transition-colors"> <i class="fas fa-plus mr-2"></i> Adicionar Produto </button>
+                </div>
+                <div id="productsList" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"><!-- Products will be rendered here -->
+                </div>
+            </div>
+        </section><!-- APPOINTMENTS SECTION -->
+        <section id="appointmentsSection" class="content-section hidden">
+            <div class="mb-8">
+                <h2 class="text-3xl font-bold mb-2">Agendamentos</h2>
+                <p class="text-gray-400">Gerencie todos os agendamentos da sua barbearia</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="bg-gray-800 border border-gray-700 rounded-xl p-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <div>
+                            <h4 class="font-bold text-lg mb-1">João Silva</h4>
+                            <p class="text-sm text-gray-400">Corte + Barba</p>
+                        </div><span class="px-3 py-1 bg-green-500/20 text-green-400 text-xs font-semibold rounded-full"> CONFIRMADO </span>
+                    </div>
+                    <p class="text-yellow-400 text-sm mb-4"><i class="fas fa-calendar mr-1"></i> Hoje, 14:00</p>
+                    <p class="text-gray-400 text-sm"><i class="fas fa-dollar-sign mr-1"></i> R$ 85,00</p>
+                </div>
+                <div class="bg-gray-800 border border-gray-700 rounded-xl p-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <div>
+                            <h4 class="font-bold text-lg mb-1">Pedro Santos</h4>
+                            <p class="text-sm text-gray-400">Corte Social</p>
+                        </div><span class="px-3 py-1 bg-yellow-400/20 text-yellow-400 text-xs font-semibold rounded-full"> PENDENTE </span>
+                    </div>
+                    <p class="text-yellow-400 text-sm mb-4"><i class="fas fa-calendar mr-1"></i> Hoje, 16:30</p>
+                    <p class="text-gray-400 text-sm"><i class="fas fa-dollar-sign mr-1"></i> R$ 55,00</p>
+                </div>
+                <div class="bg-gray-800 border border-gray-700 rounded-xl p-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <div>
+                            <h4 class="font-bold text-lg mb-1">Carlos Mendes</h4>
+                            <p class="text-sm text-gray-400">Barba Completa</p>
+                        </div><span class="px-3 py-1 bg-green-500/20 text-green-400 text-xs font-semibold rounded-full"> CONFIRMADO </span>
+                    </div>
+                    <p class="text-yellow-400 text-sm mb-4"><i class="fas fa-calendar mr-1"></i> Amanhã, 10:00</p>
+                    <p class="text-gray-400 text-sm"><i class="fas fa-dollar-sign mr-1"></i> R$ 50,00</p>
+                </div>
+            </div>
+        </section><!-- BARBERS SECTION -->
+        <section id="barbersSection" class="content-section hidden">
+            <div class="mb-8">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <h2 class="text-3xl font-bold mb-2">Barbeiros</h2>
+                        <p class="text-gray-400">Gerencie a equipe de barbeiros da sua barbearia</p>
+                    </div><button onclick="openModal('addBarberModal')" class="px-6 py-3 bg-yellow-400 text-black font-semibold rounded-lg hover:bg-yellow-500 transition-colors"> <i class="fas fa-plus mr-2"></i> Adicionar Barbeiro </button>
+                </div>
+            </div>
+            <div id="barbersList" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"><!-- Barbers will be rendered here -->
+            </div>
+        </section><!-- MY BARBERSHOP SECTION -->
+        <section id="barbershopSection" class="content-section hidden">
+            <div class="mb-8">
+                <h2 class="text-3xl font-bold mb-2">Minha Barbearia</h2>
+                <p class="text-gray-400">Gerencie as informações e configurações da sua barbearia</p>
+            </div><!-- Barbershop Info Card -->
+            <div class="bg-gray-800 border border-gray-700 rounded-xl p-8 mb-6">
+                <div class="flex flex-col md:flex-row gap-8"><!-- Logo Upload -->
+                    <div class="flex flex-col items-center">
+                        <div class="w-32 h-32 bg-yellow-400 rounded-2xl flex items-center justify-center mb-4 overflow-hidden"><i class="fas fa-cut text-black text-5xl" id="barbershopLogoIcon"></i> <img id="barbershopLogoPreview" src="" alt="Logo" class="w-full h-full object-cover hidden">
+                        </div><label for="logoUpload" class="px-4 py-2 bg-gray-700 text-yellow-400 font-semibold rounded-lg hover:bg-gray-600 transition-colors cursor-pointer"> <i class="fas fa-camera mr-2"></i> Alterar Logo </label> <input type="file" id="logoUpload" accept="image/*" onchange="updateLogo(event)" class="hidden">
+                    </div><!-- Barbershop Details -->
+                    <div class="flex-1">
+                        <form onsubmit="updateBarbershopInfo(event)" class="space-y-4">
+                            <div><label for="barbershopName" class="block text-sm font-medium text-gray-300 mb-2">Nome da Barbearia</label> <input type="text" id="barbershopName" value="Barbearia Premium" class="w-full px-4 py-3 bg-gray-700 border border-gray-600 rounded-lg text-white focus:outline-none focus:border-yellow-400">
+                            </div>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div><label for="barbershopPhone" class="block text-sm font-medium text-gray-300 mb-2">Telefone</label> <input type="tel" id="barbershopPhone" value="(11) 98765-4321" class="w-full px-4 py-3 bg-gray-700 border border-gray-600 rounded-lg text-white focus:outline-none focus:border-yellow-400">
+                                </div>
+                                <div><label for="barbershopEmail" class="block text-sm font-medium text-gray-300 mb-2">E-mail</label> <input type="email" id="barbershopEmail" value="contato@barbeariapremium.com" class="w-full px-4 py-3 bg-gray-700 border border-gray-600 rounded-lg text-white focus:outline-none focus:border-yellow-400">
+                                </div>
+                            </div>
+                            <div><label for="barbershopAddress" class="block text-sm font-medium text-gray-300 mb-2">Endereço</label> <input type="text" id="barbershopAddress" value="Rua das Flores, 123 - Centro" class="w-full px-4 py-3 bg-gray-700 border border-gray-600 rounded-lg text-white focus:outline-none focus:border-yellow-400">
+                            </div>
+                            <div><label for="barbershopDescription" class="block text-sm font-medium text-gray-300 mb-2">Descrição</label> <textarea id="barbershopDescription" rows="4" class="w-full px-4 py-3 bg-gray-700 border border-gray-600 rounded-lg text-white focus:outline-none focus:border-yellow-400">Uma barbearia moderna e sofisticada, oferecendo os melhores serviços de corte, barba e cuidados masculinos. Nossa equipe de profissionais altamente qualificados está pronta para proporcionar uma experiência premium.</textarea>
+                            </div><button type="submit" class="px-6 py-3 bg-yellow-400 text-black font-semibold rounded-lg hover:bg-yellow-500 transition-colors"> <i class="fas fa-save mr-2"></i> Salvar Alterações </button>
+                        </form>
+                    </div>
+                </div>
+            </div><!-- Operating Hours -->
+            <div class="bg-gray-800 border border-gray-700 rounded-xl p-6 mb-6">
+                <h3 class="text-xl font-bold mb-6 flex items-center"><i class="fas fa-clock text-yellow-400 mr-3"></i> Horário de Funcionamento</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="flex items-center justify-between p-4 bg-gray-700 rounded-lg"><span class="font-semibold">Segunda-feira</span> <span class="text-gray-300">09:00 - 19:00</span>
+                    </div>
+                    <div class="flex items-center justify-between p-4 bg-gray-700 rounded-lg"><span class="font-semibold">Terça-feira</span> <span class="text-gray-300">09:00 - 19:00</span>
+                    </div>
+                    <div class="flex items-center justify-between p-4 bg-gray-700 rounded-lg"><span class="font-semibold">Quarta-feira</span> <span class="text-gray-300">09:00 - 19:00</span>
+                    </div>
+                    <div class="flex items-center justify-between p-4 bg-gray-700 rounded-lg"><span class="font-semibold">Quinta-feira</span> <span class="text-gray-300">09:00 - 19:00</span>
+                    </div>
+                    <div class="flex items-center justify-between p-4 bg-gray-700 rounded-lg"><span class="font-semibold">Sexta-feira</span> <span class="text-gray-300">09:00 - 20:00</span>
+                    </div>
+                    <div class="flex items-center justify-between p-4 bg-gray-700 rounded-lg"><span class="font-semibold">Sábado</span> <span class="text-gray-300">09:00 - 18:00</span>
+                    </div>
+                    <div class="flex items-center justify-between p-4 bg-gray-700 rounded-lg opacity-50"><span class="font-semibold">Domingo</span> <span class="text-red-400">Fechado</span>
+                    </div>
+                </div><button onclick="editHours()" class="mt-4 px-4 py-2 bg-gray-700 text-yellow-400 font-semibold rounded-lg hover:bg-gray-600 transition-colors"> <i class="fas fa-edit mr-2"></i> Editar Horários </button>
+            </div><!-- Social Media -->
+            <div class="bg-gray-800 border border-gray-700 rounded-xl p-6">
+                <h3 class="text-xl font-bold mb-6 flex items-center"><i class="fas fa-share-alt text-yellow-400 mr-3"></i> Redes Sociais</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div><label class="block text-sm font-medium text-gray-300 mb-2">Instagram</label>
+                        <div class="flex"><span class="px-4 py-3 bg-gray-700 border border-gray-600 border-r-0 rounded-l-lg text-gray-400"> <i class="fab fa-instagram"></i> </span> <input type="text" value="@barbeariapremium" class="flex-1 px-4 py-3 bg-gray-700 border border-gray-600 rounded-r-lg text-white focus:outline-none focus:border-yellow-400">
+                        </div>
+                    </div>
+                    <div><label class="block text-sm font-medium text-gray-300 mb-2">Facebook</label>
+                        <div class="flex"><span class="px-4 py-3 bg-gray-700 border border-gray-600 border-r-0 rounded-l-lg text-gray-400"> <i class="fab fa-facebook"></i> </span> <input type="text" value="/barbeariapremium" class="flex-1 px-4 py-3 bg-gray-700 border border-gray-600 rounded-r-lg text-white focus:outline-none focus:border-yellow-400">
+                        </div>
+                    </div>
+                    <div><label class="block text-sm font-medium text-gray-300 mb-2">WhatsApp</label>
+                        <div class="flex"><span class="px-4 py-3 bg-gray-700 border border-gray-600 border-r-0 rounded-l-lg text-gray-400"> <i class="fab fa-whatsapp"></i> </span> <input type="text" value="(11) 98765-4321" class="flex-1 px-4 py-3 bg-gray-700 border border-gray-600 rounded-r-lg text-white focus:outline-none focus:border-yellow-400">
+                        </div>
+                    </div>
+                    <div><label class="block text-sm font-medium text-gray-300 mb-2">Website</label>
+                        <div class="flex"><span class="px-4 py-3 bg-gray-700 border border-gray-600 border-r-0 rounded-l-lg text-gray-400"> <i class="fas fa-globe"></i> </span> <input type="text" value="www.barbeariapremium.com.br" class="flex-1 px-4 py-3 bg-gray-700 border border-gray-600 rounded-r-lg text-white focus:outline-none focus:border-yellow-400">
+                        </div>
+                    </div>
+                </div><button onclick="updateSocialMedia()" class="mt-4 px-6 py-3 bg-yellow-400 text-black font-semibold rounded-lg hover:bg-yellow-500 transition-colors"> <i class="fas fa-save mr-2"></i> Salvar Redes Sociais </button>
+            </div>
+        </section><!-- FINANCE SECTION -->
+        <section id="financeSection" class="content-section hidden">
+            <div class="mb-8">
+                <h2 class="text-3xl font-bold mb-2">Financeiro</h2>
+                <p class="text-gray-400">Visão geral das finanças da barbearia</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                <div class="bg-gray-800 border border-gray-700 rounded-xl p-6">
+                    <h4 class="text-gray-400 text-sm mb-2">Receita do Mês</h4>
+                    <p class="text-3xl font-bold text-green-400">R$ 28.450,00</p>
+                    <p class="text-xs text-gray-500 mt-2">+18% vs mês anterior</p>
+                </div>
+                <div class="bg-gray-800 border border-gray-700 rounded-xl p-6">
+                    <h4 class="text-gray-400 text-sm mb-2">Despesas do Mês</h4>
+                    <p class="text-3xl font-bold text-red-400">R$ 12.603,00</p>
+                    <p class="text-xs text-gray-500 mt-2">+5% vs mês anterior</p>
+                </div>
+                <div class="bg-gray-800 border border-gray-700 rounded-xl p-6">
+                    <h4 class="text-gray-400 text-sm mb-2">Lucro Líquido</h4>
+                    <p class="text-3xl font-bold text-yellow-400">R$ 15.847,00</p>
+                    <p class="text-xs text-gray-500 mt-2">+24% vs mês anterior</p>
+                </div>
+            </div>
+            <div>
+                <h3 class="text-2xl font-bold mb-6">Atividade Recente</h3>
+                <div class="bg-gray-800 border border-gray-700 rounded-xl overflow-hidden">
+                    <div class="divide-y divide-gray-700">
+                        <div class="p-4 hover:bg-gray-750 transition-colors">
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center space-x-4">
+                                    <div class="w-10 h-10 bg-green-500/20 rounded-lg flex items-center justify-center"><i class="fas fa-check text-green-400"></i>
+                                    </div>
+                                    <div>
+                                        <p class="text-white font-medium">Agendamento Concluído</p>
+                                        <p class="text-sm text-gray-400">João Silva - Corte + Barba</p>
+                                    </div>
+                                </div>
+                                <div class="text-right">
+                                    <p class="text-green-400 font-semibold">+ R$ 85,00</p>
+                                    <p class="text-xs text-gray-500">Há 10 min</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="p-4 hover:bg-gray-750 transition-colors">
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center space-x-4">
+                                    <div class="w-10 h-10 bg-yellow-400/20 rounded-lg flex items-center justify-center"><i class="fas fa-calendar-plus text-yellow-400"></i>
+                                    </div>
+                                    <div>
+                                        <p class="text-white font-medium">Novo Agendamento</p>
+                                        <p class="text-sm text-gray-400">Pedro Santos - Corte Social</p>
+                                    </div>
+                                </div>
+                                <div class="text-right">
+                                    <p class="text-white font-semibold">R$ 45,00</p>
+                                    <p class="text-xs text-gray-500">Há 25 min</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="p-4 hover:bg-gray-750 transition-colors">
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center space-x-4">
+                                    <div class="w-10 h-10 bg-blue-500/20 rounded-lg flex items-center justify-center"><i class="fas fa-shopping-bag text-blue-400"></i>
+                                    </div>
+                                    <div>
+                                        <p class="text-white font-medium">Produto Vendido</p>
+                                        <p class="text-sm text-gray-400">Pomada Modeladora Premium</p>
+                                    </div>
+                                </div>
+                                <div class="text-right">
+                                    <p class="text-green-400 font-semibold">+ R$ 45,00</p>
+                                    <p class="text-xs text-gray-500">Há 1 hora</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="p-4 hover:bg-gray-750 transition-colors">
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center space-x-4">
+                                    <div class="w-10 h-10 bg-purple-500/20 rounded-lg flex items-center justify-center"><i class="fas fa-star text-purple-400"></i>
+                                    </div>
+                                    <div>
+                                        <p class="text-white font-medium">Nova Avaliação</p>
+                                        <p class="text-sm text-gray-400">Carlos Mendes deixou 5 estrelas</p>
+                                    </div>
+                                </div>
+                                <div class="text-right">
+                                    <p class="text-yellow-400 font-semibold">★★★★★</p>
+                                    <p class="text-xs text-gray-500">Há 2 horas</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+</div>
+<script>
+    // Toggle sidebar for mobile
+    function toggleSidebar() {
+        const sidebar = document.getElementById('sidebar');
+        const overlay = document.getElementById('sidebarOverlay');
+        sidebar.classList.toggle('-translate-x-full');
+        overlay.classList.toggle('hidden');
+    }
+
+    // Show section
+    function showSection(sectionName, buttonElement) {
+        // Hide all sections
+        const sections = document.querySelectorAll('.content-section');
+        sections.forEach(section => section.classList.add('hidden'));
+
+        // Show selected section
+        const targetSection = document.getElementById(sectionName + 'Section');
+        if (targetSection) {
+            targetSection.classList.remove('hidden');
+        }
+
+        // Update nav items
+        const navItems = document.querySelectorAll('.nav-item');
+        navItems.forEach(item => {
+            item.classList.remove('bg-yellow-400', 'text-black');
+            item.classList.add('text-gray-300', 'hover:bg-gray-700', 'hover:text-yellow-400');
+        });
+
+        // Highlight active nav item
+        if (buttonElement) {
+            buttonElement.classList.remove('text-gray-300', 'hover:bg-gray-700', 'hover:text-yellow-400');
+            buttonElement.classList.add('bg-yellow-400', 'text-black');
+        }
+
+        // Close mobile sidebar
+        if (window.innerWidth < 1024) {
+            toggleSidebar();
+        }
+
+        // Scroll to top
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Sample data
+    let barbers = [
+        {
+            id: 1,
+            name: 'Roberto Carlos',
+            phone: '(11) 98888-7777',
+            email: 'roberto@barbearia.com',
+            specialty: 'Cortes Clássicos',
+            bio: '15 anos de experiência em cortes tradicionais e modernos',
+            photo: ''
+        },
+        {
+            id: 2,
+            name: 'Marcos Silva',
+            phone: '(11) 97777-6666',
+            email: 'marcos@barbearia.com',
+            specialty: 'Barba',
+            bio: 'Especialista em design e cuidados com barba',
+            photo: ''
+        },
+        {
+            id: 3,
+            name: 'Felipe Alves',
+            phone: '(11) 96666-5555',
+            email: 'felipe@barbearia.com',
+            specialty: 'Degradê',
+            bio: 'Expert em cortes modernos e degradês perfeitos',
+            photo: ''
+        }
+    ];
+
+    let services = [
+        { id: 1, name: 'Corte Tradicional', price: 45.00, duration: 30, description: 'Corte clássico com máquina e tesoura' },
+        { id: 2, name: 'Corte + Barba', price: 85.00, duration: 60, description: 'Corte completo com aparação e design de barba' },
+        { id: 3, name: 'Barba Completa', price: 50.00, duration: 40, description: 'Aparação, design e hidratação da barba' },
+        { id: 4, name: 'Corte Social', price: 55.00, duration: 35, description: 'Corte executivo com finalização premium' },
+        { id: 5, name: 'Sobrancelha', price: 20.00, duration: 15, description: 'Design e aparação de sobrancelhas' },
+        { id: 6, name: 'Tratamento Capilar', price: 120.00, duration: 90, description: 'Tratamento completo com hidratação' }
+    ];
+
+    let products = [
+        { id: 1, name: 'Pomada Modeladora Premium', price: 45.00, stock: 23, category: 'Pomada', description: 'Fixação forte e brilho natural', image: '' },
+        { id: 2, name: 'Shampoo Antiqueda', price: 38.00, stock: 15, category: 'Shampoo', description: 'Fortalece os fios e previne queda', image: '' },
+        { id: 3, name: 'Óleo para Barba', price: 52.00, stock: 18, category: 'Óleo para Barba', description: 'Hidratação e crescimento saudável', image: '' },
+        { id: 4, name: 'Cera Modeladora', price: 42.00, stock: 31, category: 'Cera', description: 'Fixação média com acabamento mate', image: '' },
+        { id: 5, name: 'Balm Pós-Barba', price: 35.00, stock: 12, category: 'Outros', description: 'Hidrata e acalma a pele', image: '' },
+        { id: 6, name: 'Gel Fixador Forte', price: 28.00, stock: 27, category: 'Outros', description: 'Fixação extra forte', image: '' }
+    ];
+
+    // Show notification
+    function showNotification(message, type = 'success') {
+        const notification = document.getElementById('notification');
+        notification.textContent = message;
+        notification.className = `notification ${type} show`;
+
+        setTimeout(() => {
+            notification.classList.remove('show');
+        }, 3000);
+    }
+
+    // Toggle menu
+    function toggleMenu() {
+        const menu = document.getElementById('dropdownMenu');
+        menu.classList.toggle('hidden');
+    }
+
+    // Open modal
+    function openModal(modalId) {
+        const modal = document.getElementById(modalId);
+        modal.classList.add('show');
+    }
+
+    // Close modal
+    function closeModal(modalId) {
+        const modal = document.getElementById(modalId);
+        modal.classList.remove('show');
+    }
+
+    // Render services
+    function renderServices() {
+        const servicesList = document.getElementById('servicesList');
+        servicesList.innerHTML = services.map(service => `
+                <div class="service-card bg-gray-800 border border-gray-700 rounded-xl p-6">
+                    <div class="flex items-start justify-between mb-4">
+                        <div class="flex-1">
+                            <h4 class="text-lg font-bold text-white mb-1">${service.name}</h4>
+                            <p class="text-sm text-gray-400 mb-3">${service.description}</p>
+                            <div class="flex items-center space-x-4 text-sm">
+                                <span class="text-green-400 font-semibold">R$ ${service.price.toFixed(2)}</span>
+                                <span class="text-gray-400">
+                                    <i class="far fa-clock mr-1"></i>
+                                    ${service.duration} min
+                                </span>
+                            </div>
+                        </div>
+                        <div class="flex flex-col gap-2">
+                            <button onclick="editService(${service.id})" class="p-2 bg-gray-700 text-yellow-400 rounded-lg hover:bg-gray-600 transition-colors">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                            <button onclick="deleteService(${service.id})" class="p-2 bg-gray-700 text-red-400 rounded-lg hover:bg-gray-600 transition-colors">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+    }
+
+    // Render products
+    function renderProducts() {
+        const productsList = document.getElementById('productsList');
+        productsList.innerHTML = products.map(product => `
+                <div class="bg-gray-800 border border-gray-700 rounded-xl overflow-hidden">
+                    <div class="h-40 bg-gradient-to-br from-gray-700 to-gray-800 flex items-center justify-center overflow-hidden">
+                        ${product.image
+            ? `<img src="${product.image}" alt="${product.name}" class="w-full h-full object-cover">`
+            : `<i class="fas fa-box text-6xl text-gray-600"></i>`
+        }
+                    </div>
+                    <div class="p-5">
+                        <div class="flex items-start justify-between mb-2">
+                            <div class="flex-1">
+                                <h4 class="font-bold text-lg text-white mb-1">${product.name}</h4>
+                                <span class="text-xs px-2 py-1 bg-yellow-400/20 text-yellow-400 rounded">${product.category}</span>
+                            </div>
+                        </div>
+                        <p class="text-sm text-gray-400 mb-3 mt-2">${product.description}</p>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-xl font-bold text-green-400">R$ ${product.price.toFixed(2)}</span>
+                            <span class="text-sm text-gray-400">
+                                <i class="fas fa-box mr-1"></i>
+                                Estoque: ${product.stock}
+                            </span>
+                        </div>
+                        <div class="flex gap-2">
+                            <button onclick="editProduct(${product.id})" class="flex-1 px-4 py-2 bg-gray-700 text-yellow-400 font-semibold rounded-lg hover:bg-gray-600 transition-colors">
+                                <i class="fas fa-edit mr-1"></i>
+                                Editar
+                            </button>
+                            <button onclick="deleteProduct(${product.id})" class="px-4 py-2 bg-red-500/20 text-red-400 rounded-lg hover:bg-red-500/30 transition-colors">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+    }
+
+    // Save service (add or edit)
+    function saveService(event) {
+        event.preventDefault();
+
+        const id = document.getElementById('serviceId').value;
+        const name = document.getElementById('serviceName').value;
+        const price = parseFloat(document.getElementById('servicePrice').value);
+        const duration = parseInt(document.getElementById('serviceDuration').value);
+        const description = document.getElementById('serviceDescription').value;
+
+        if (id) {
+            // Edit existing service
+            const index = services.findIndex(s => s.id === parseInt(id));
+            if (index !== -1) {
+                services[index] = { id: parseInt(id), name, price, duration, description };
+                showNotification('Serviço atualizado com sucesso!', 'success');
+            }
+        } else {
+            // Add new service
+            const newService = {
+                id: services.length > 0 ? Math.max(...services.map(s => s.id)) + 1 : 1,
+                name,
+                price,
+                duration,
+                description
+            };
+            services.push(newService);
+            showNotification('Serviço adicionado com sucesso!', 'success');
+        }
+
+        renderServices();
+        closeModal('addServiceModal');
+        event.target.reset();
+        document.getElementById('serviceId').value = '';
+    }
+
+    // Preview image
+    function previewImage(event) {
+        const file = event.target.files[0];
+        if (file) {
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const preview = document.getElementById('imagePreview');
+                const previewImg = document.getElementById('previewImg');
+                previewImg.src = e.target.result;
+                preview.classList.remove('hidden');
+            };
+            reader.readAsDataURL(file);
+        }
+    }
+
+    // Add product
+    function addProduct(event) {
+        event.preventDefault();
+
+        const name = document.getElementById('productName').value;
+        const price = parseFloat(document.getElementById('productPrice').value);
+        const stock = parseInt(document.getElementById('productStock').value);
+        const category = document.getElementById('productCategory').value;
+        const description = document.getElementById('productDescription').value;
+        const imageInput = document.getElementById('productImage');
+
+        // Get image as base64 if uploaded
+        let imageData = '';
+        if (imageInput.files && imageInput.files[0]) {
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                imageData = e.target.result;
+
+                const newProduct = {
+                    id: products.length + 1,
+                    name,
+                    price,
+                    stock,
+                    category,
+                    description,
+                    image: imageData
+                };
+
+                products.push(newProduct);
+                renderProducts();
+                closeModal('addProductModal');
+                showNotification('Produto adicionado com sucesso!', 'success');
+
+                event.target.reset();
+                document.getElementById('imagePreview').classList.add('hidden');
+            };
+            reader.readAsDataURL(imageInput.files[0]);
+        } else {
+            const newProduct = {
+                id: products.length + 1,
+                name,
+                price,
+                stock,
+                category,
+                description,
+                image: ''
+            };
+
+            products.push(newProduct);
+            renderProducts();
+            closeModal('addProductModal');
+            showNotification('Produto adicionado com sucesso!', 'success');
+
+            event.target.reset();
+        }
+    }
+
+    // Edit service
+    function editService(id) {
+        const service = services.find(s => s.id === id);
+        if (service) {
+            document.getElementById('serviceId').value = service.id;
+            document.getElementById('serviceName').value = service.name;
+            document.getElementById('servicePrice').value = service.price;
+            document.getElementById('serviceDuration').value = service.duration;
+            document.getElementById('serviceDescription').value = service.description;
+
+            document.getElementById('serviceModalTitle').textContent = 'Editar Serviço';
+            document.getElementById('serviceSubmitBtn').textContent = 'Salvar';
+
+            openModal('addServiceModal');
+        }
+    }
+
+    // Reset service form when opening for new service
+    function openServiceModal() {
+        document.getElementById('serviceId').value = '';
+        document.getElementById('serviceName').value = '';
+        document.getElementById('servicePrice').value = '';
+        document.getElementById('serviceDuration').value = '';
+        document.getElementById('serviceDescription').value = '';
+
+        document.getElementById('serviceModalTitle').textContent = 'Adicionar Novo Serviço';
+        document.getElementById('serviceSubmitBtn').textContent = 'Adicionar';
+
+        openModal('addServiceModal');
+    }
+
+    // Delete service
+    function deleteService(id) {
+        services = services.filter(s => s.id !== id);
+        renderServices();
+        showNotification('Serviço removido com sucesso!', 'error');
+    }
+
+    // Edit product
+    function editProduct(id) {
+        showNotification('Função de edição em desenvolvimento', 'success');
+    }
+
+    // Delete product
+    function deleteProduct(id) {
+        products = products.filter(p => p.id !== id);
+        renderProducts();
+        showNotification('Produto removido com sucesso!', 'error');
+    }
+
+    // Update logo
+    function updateLogo(event) {
+        const file = event.target.files[0];
+        if (file) {
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const preview = document.getElementById('barbershopLogoPreview');
+                const icon = document.getElementById('barbershopLogoIcon');
+                preview.src = e.target.result;
+                preview.classList.remove('hidden');
+                icon.classList.add('hidden');
+                showNotification('Logo atualizado com sucesso!', 'success');
+            };
+            reader.readAsDataURL(file);
+        }
+    }
+
+    // Update barbershop info
+    function updateBarbershopInfo(event) {
+        event.preventDefault();
+        showNotification('Informações da barbearia atualizadas!', 'success');
+    }
+
+    // Edit hours
+    function editHours() {
+        showNotification('Editor de horários em desenvolvimento', 'success');
+    }
+
+    // Update social media
+    function updateSocialMedia() {
+        showNotification('Redes sociais atualizadas!', 'success');
+    }
+
+    // Logout
+    function logout() {
+        showNotification('Saindo...', 'success');
+        setTimeout(() => {
+            window.location.href = '/';
+        }, 1500);
+    }
+
+    // Close menus when clicking outside
+    document.addEventListener('click', function(event) {
+        const menu = document.getElementById('dropdownMenu');
+        if (menu && !event.target.closest('button') && !menu.contains(event.target)) {
+            menu.classList.add('hidden');
+        }
+    });
+
+    // Close modals when clicking outside
+    document.querySelectorAll('.modal').forEach(modal => {
+        modal.addEventListener('click', function(event) {
+            if (event.target === this) {
+                this.classList.remove('show');
+            }
+        });
+    });
+
+    // Render barbers
+    function renderBarbers() {
+        const barbersList = document.getElementById('barbersList');
+        barbersList.innerHTML = barbers.map(barber => {
+            const initials = barber.name.split(' ').map(n => n[0]).join('');
+            return `
+                    <div class="bg-gray-800 border border-gray-700 rounded-xl p-6 hover:border-yellow-400 transition-colors">
+                        <div class="flex flex-col items-center text-center mb-4">
+                            <div class="w-24 h-24 bg-yellow-400 rounded-full flex items-center justify-center font-bold text-black text-2xl mb-4 overflow-hidden">
+                                ${barber.photo
+                ? `<img src="${barber.photo}" alt="${barber.name}" class="w-full h-full object-cover">`
+                : initials
+            }
+                            </div>
+                            <h4 class="text-xl font-bold text-white mb-1">${barber.name}</h4>
+                            <span class="px-3 py-1 bg-yellow-400/20 text-yellow-400 text-xs font-semibold rounded-full mb-3">
+                                ${barber.specialty}
+                            </span>
+                            <p class="text-sm text-gray-400 mb-4">${barber.bio}</p>
+                        </div>
+                        <div class="space-y-2 mb-4 text-sm">
+                            <div class="flex items-center text-gray-300">
+                                <i class="fas fa-phone w-5 text-yellow-400"></i>
+                                <span>${barber.phone}</span>
+                            </div>
+                            <div class="flex items-center text-gray-300">
+                                <i class="fas fa-envelope w-5 text-yellow-400"></i>
+                                <span>${barber.email}</span>
+                            </div>
+                        </div>
+                        <div class="flex gap-2">
+                            <button onclick="editBarber(${barber.id})" class="flex-1 px-4 py-2 bg-gray-700 text-yellow-400 font-semibold rounded-lg hover:bg-gray-600 transition-colors">
+                                <i class="fas fa-edit mr-1"></i>
+                                Editar
+                            </button>
+                            <button onclick="deleteBarber(${barber.id})" class="px-4 py-2 bg-red-500/20 text-red-400 rounded-lg hover:bg-red-500/30 transition-colors">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+        }).join('');
+    }
+
+    // Preview barber photo
+    function previewBarberPhoto(event) {
+        const file = event.target.files[0];
+        if (file) {
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const preview = document.getElementById('barberPhotoPreview');
+                preview.innerHTML = `<img src="${e.target.result}" alt="Preview" class="w-full h-full object-cover">`;
+            };
+            reader.readAsDataURL(file);
+        }
+    }
+
+    // Add barber
+    function addBarber(event) {
+        event.preventDefault();
+
+        const name = document.getElementById('barberName').value;
+        const phone = document.getElementById('barberPhone').value;
+        const email = document.getElementById('barberEmail').value;
+        const specialty = document.getElementById('barberSpecialty').value;
+        const bio = document.getElementById('barberBio').value;
+        const photoInput = document.getElementById('barberPhoto');
+
+        if (photoInput.files && photoInput.files[0]) {
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const newBarber = {
+                    id: barbers.length + 1,
+                    name,
+                    phone,
+                    email,
+                    specialty,
+                    bio,
+                    photo: e.target.result
+                };
+
+                barbers.push(newBarber);
+                renderBarbers();
+                closeModal('addBarberModal');
+                showNotification('Barbeiro adicionado com sucesso!', 'success');
+
+                event.target.reset();
+                document.getElementById('barberPhotoPreview').innerHTML = '<i class="fas fa-user"></i>';
+            };
+            reader.readAsDataURL(photoInput.files[0]);
+        } else {
+            const newBarber = {
+                id: barbers.length + 1,
+                name,
+                phone,
+                email,
+                specialty,
+                bio,
+                photo: ''
+            };
+
+            barbers.push(newBarber);
+            renderBarbers();
+            closeModal('addBarberModal');
+            showNotification('Barbeiro adicionado com sucesso!', 'success');
+
+            event.target.reset();
+            document.getElementById('barberPhotoPreview').innerHTML = '<i class="fas fa-user"></i>';
+        }
+    }
+
+    // Edit barber
+    function editBarber(id) {
+        showNotification('Função de edição em desenvolvimento', 'success');
+    }
+
+    // Delete barber
+    function deleteBarber(id) {
+        barbers = barbers.filter(b => b.id !== id);
+        renderBarbers();
+        showNotification('Barbeiro removido com sucesso!', 'error');
+    }
+
+    // Update barbershop info
+    function updateBarbershopInfo(event) {
+        event.preventDefault();
+
+        // Update dashboard display
+        const name = document.getElementById('barbershopName').value;
+        const phone = document.getElementById('barbershopPhone').value;
+        const address = document.getElementById('barbershopAddress').value;
+        const description = document.getElementById('barbershopDescription').value;
+
+        document.getElementById('dashBarbershopName').textContent = name;
+        document.getElementById('dashBarbershopPhone').textContent = phone;
+        document.getElementById('dashBarbershopAddress').textContent = address;
+        document.getElementById('dashBarbershopBio').textContent = description.substring(0, 60) + '...';
+
+        showNotification('Informações da barbearia atualizadas!', 'success');
+    }
+
+    // Update logo
+    function updateLogo(event) {
+        const file = event.target.files[0];
+        if (file) {
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                // Update barbershop section logo
+                const preview = document.getElementById('barbershopLogoPreview');
+                const icon = document.getElementById('barbershopLogoIcon');
+                preview.src = e.target.result;
+                preview.classList.remove('hidden');
+                icon.classList.add('hidden');
+
+                // Update dashboard logo
+                const dashPreview = document.getElementById('dashLogoPreview');
+                const dashIcon = document.getElementById('dashLogoIcon');
+                dashPreview.src = e.target.result;
+                dashPreview.classList.remove('hidden');
+                dashIcon.classList.add('hidden');
+
+                showNotification('Logo atualizado com sucesso!', 'success');
+            };
+            reader.readAsDataURL(file);
+        }
+    }
+
+    // Initialize
+    renderServices();
+    renderProducts();
+    renderBarbers();
+</script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9a63b470902300c9',t:'MTc2NDQzNjA4My4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>

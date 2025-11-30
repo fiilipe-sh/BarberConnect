@@ -1,0 +1,2 @@
+class FuncionarioBarbearia < ApplicationRecord
+end

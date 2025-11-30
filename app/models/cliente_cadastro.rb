@@ -1,0 +1,3 @@
+class ClienteCadastro < ApplicationRecord
+
+end

@@ -1,0 +1,1501 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BarberConnect Dashboard</title>
+    <script src="/_sdk/data_sdk.js"></script>
+    <script src="/_sdk/element_sdk.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Inter', sans-serif;
+            background: #0f172a;
+            color: #ffffff;
+            overflow-x: hidden;
+            width: 100%;
+            height: 100%;
+        }
+
+        /* Header */
+        .header {
+            width: 100%;
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 70px;
+            background: rgba(30, 41, 59, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(251, 191, 36, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 24px;
+            z-index: 1000;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-square {
+            width: 44px;
+            height: 44px;
+            background: #fbbf24;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            color: #0f172a;
+        }
+
+        .brand-text {
+            font-size: 20px;
+            font-weight: 700;
+            color: #FFFFFF;
+            letter-spacing: -0.5px;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .barber-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 8px 16px;
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .barber-avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: #fbbf24;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            color: #0f172a;
+            font-size: 14px;
+        }
+
+        .barber-name {
+            font-size: 14px;
+            font-weight: 600;
+            color: #ffffff;
+        }
+
+        .notification-btn, .menu-btn {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .notification-btn:hover, .menu-btn:hover {
+            background: rgba(255, 255, 255, 0.25);
+            transform: translateY(-2px);
+        }
+
+        .notification-badge {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            background: #EF4444;
+            color: white;
+            font-size: 10px;
+            font-weight: 700;
+            padding: 2px 6px;
+            border-radius: 10px;
+            min-width: 18px;
+            text-align: center;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            position: fixed;
+            left: 0;
+            top: 70px;
+            width: 260px;
+            height: calc(100% - 70px);
+            background: rgba(30, 41, 59, 0.95);
+            backdrop-filter: blur(20px);
+            border-right: 1px solid rgba(251, 191, 36, 0.2);
+            padding: 24px 16px;
+            overflow-y: auto;
+            transition: transform 0.3s;
+            z-index: 999;
+        }
+
+        .sidebar.hidden {
+            transform: translateX(-100%);
+        }
+
+        .menu-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 14px 16px;
+            margin-bottom: 8px;
+            border-radius: 12px;
+            color: rgba(255, 255, 255, 0.7);
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 15px;
+            font-weight: 500;
+        }
+
+        .menu-item:hover {
+            background: rgba(255, 255, 255, 0.15);
+            color: #ffffff;
+        }
+
+        .menu-item.active {
+            background: #fbbf24;
+            color: #0f172a;
+            font-weight: 700;
+        }
+
+        .menu-item i {
+            width: 20px;
+            text-align: center;
+        }
+
+        /* Main Content */
+        .main-content {
+            margin-left: 260px;
+            margin-top: 70px;
+            padding: 32px;
+            transition: margin-left 0.3s;
+            width: calc(100% - 260px);
+        }
+
+        .main-content.expanded {
+            margin-left: 0;
+            width: 100%;
+        }
+
+        .section {
+            display: none;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        /* Section Headers */
+        .section-header {
+            margin-bottom: 24px;
+        }
+
+        .section-title {
+            font-size: 28px;
+            font-weight: 700;
+            color: #FFFFFF;
+            margin-bottom: 8px;
+            letter-spacing: -0.5px;
+        }
+
+        .section-subtitle {
+            font-size: 15px;
+            color: #A1A1AA;
+        }
+
+        /* Stats Cards */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 20px;
+            margin-bottom: 32px;
+        }
+
+        .stat-card {
+            background: rgba(30, 41, 59, 0.8);
+            border: 1px solid rgba(251, 191, 36, 0.3);
+            border-radius: 16px;
+            padding: 24px;
+            transition: all 0.3s;
+            backdrop-filter: blur(10px);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 40px rgba(251, 191, 36, 0.2);
+            background: rgba(30, 41, 59, 0.95);
+        }
+
+        .stat-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 16px;
+        }
+
+        .stat-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            background: rgba(251, 191, 36, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fbbf24;
+            font-size: 20px;
+        }
+
+        .stat-value {
+            font-size: 32px;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 4px;
+        }
+
+        .stat-label {
+            font-size: 14px;
+            color: #94a3b8;
+        }
+
+        /* Appointments Grid */
+        .appointments-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+            gap: 20px;
+        }
+
+        .appointment-card {
+            background: rgba(30, 41, 59, 0.8);
+            border: 1px solid rgba(251, 191, 36, 0.3);
+            border-radius: 16px;
+            padding: 24px;
+            transition: all 0.3s;
+            backdrop-filter: blur(10px);
+        }
+
+        .appointment-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 40px rgba(251, 191, 36, 0.2);
+            background: rgba(30, 41, 59, 0.95);
+        }
+
+        .appointment-header {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+
+        .client-avatar-large {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            background: #fbbf24;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            color: #0f172a;
+            font-size: 20px;
+            flex-shrink: 0;
+        }
+
+        .appointment-info {
+            flex: 1;
+        }
+
+        .client-name {
+            font-size: 18px;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 4px;
+        }
+
+        .client-phone {
+            font-size: 14px;
+            color: #94a3b8;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .appointment-details {
+            margin-bottom: 16px;
+        }
+
+        .detail-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px;
+            font-size: 14px;
+        }
+
+        .detail-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            background: rgba(251, 191, 36, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fbbf24;
+            flex-shrink: 0;
+        }
+
+        .detail-text {
+            flex: 1;
+        }
+
+        .detail-label {
+            color: #94a3b8;
+            font-size: 12px;
+            margin-bottom: 2px;
+        }
+
+        .detail-value {
+            color: #ffffff;
+            font-weight: 600;
+        }
+
+        .products-section {
+            background: rgba(51, 65, 85, 0.5);
+            border: 1px solid rgba(251, 191, 36, 0.3);
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 16px;
+        }
+
+        .products-title {
+            font-size: 14px;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .product-item {
+            font-size: 13px;
+            color: #ffffff;
+            margin-bottom: 6px;
+            padding-left: 20px;
+            position: relative;
+        }
+
+        .product-item:before {
+            content: "•";
+            position: absolute;
+            left: 8px;
+            color: #ffffff;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+
+        .status-pending {
+            background: rgba(255, 193, 7, 0.3);
+            color: #FFC107;
+        }
+
+        .status-accepted {
+            background: rgba(76, 175, 80, 0.3);
+            color: #4CAF50;
+        }
+
+        .status-cancelled {
+            background: rgba(244, 67, 54, 0.3);
+            color: #F44336;
+        }
+
+        .status-completed {
+            background: rgba(255, 255, 255, 0.3);
+            color: #ffffff;
+        }
+
+        .appointment-actions {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+        }
+
+        .action-btn {
+            padding: 12px;
+            border-radius: 10px;
+            border: none;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .action-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .btn-accept {
+            background: #4CAF50;
+            color: white;
+        }
+
+        .btn-accept:hover:not(:disabled) {
+            background: #45a049;
+            transform: translateY(-2px);
+        }
+
+        .btn-cancel {
+            background: #F44336;
+            color: white;
+        }
+
+        .btn-cancel:hover:not(:disabled) {
+            background: #da190b;
+            transform: translateY(-2px);
+        }
+
+        .btn-complete {
+            background: #fbbf24;
+            color: #0f172a;
+            grid-column: 1 / -1;
+        }
+
+        .btn-complete:hover:not(:disabled) {
+            background: #f59e0b;
+            transform: translateY(-2px);
+        }
+
+        /* Notifications Panel */
+        .notifications-panel {
+            background: rgba(30, 41, 59, 0.8);
+            border: 1px solid rgba(251, 191, 36, 0.3);
+            border-radius: 16px;
+            padding: 24px;
+            margin-bottom: 32px;
+            backdrop-filter: blur(10px);
+        }
+
+        .notification-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+            padding: 16px;
+            background: rgba(51, 65, 85, 0.5);
+            border: 1px solid rgba(251, 191, 36, 0.3);
+            border-radius: 12px;
+            margin-bottom: 12px;
+            animation: slideIn 0.3s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .notification-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            background: rgba(251, 191, 36, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fbbf24;
+            flex-shrink: 0;
+        }
+
+        .notification-content {
+            flex: 1;
+        }
+
+        .notification-title {
+            font-size: 15px;
+            font-weight: 700;
+            color: #FFFFFF;
+            margin-bottom: 4px;
+        }
+
+        .notification-text {
+            font-size: 14px;
+            color: #A1A1AA;
+        }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 64px 32px;
+        }
+
+        .empty-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 24px;
+            border-radius: 20px;
+            background: rgba(250, 204, 21, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #FACC15;
+            font-size: 36px;
+        }
+
+        .empty-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: #FFFFFF;
+            margin-bottom: 8px;
+        }
+
+        .empty-text {
+            font-size: 15px;
+            color: #A1A1AA;
+            margin-bottom: 24px;
+        }
+
+        .btn-primary {
+            background: #FACC15;
+            color: #0F0F0F;
+            padding: 14px 28px;
+            border-radius: 12px;
+            border: none;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary:hover {
+            background: #F59E0B;
+            transform: translateY(-2px);
+        }
+
+        /* Add Appointment Form */
+        .add-form {
+            background: rgba(26, 26, 26, 0.8);
+            border: 1px solid rgba(250, 204, 21, 0.2);
+            border-radius: 16px;
+            padding: 32px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            color: #FFFFFF;
+            margin-bottom: 8px;
+        }
+
+        .form-input, .form-select, .form-textarea {
+            width: 100%;
+            padding: 14px 16px;
+            background: rgba(15, 15, 15, 0.6);
+            border: 1px solid rgba(250, 204, 21, 0.2);
+            border-radius: 10px;
+            color: #FFFFFF;
+            font-size: 15px;
+            transition: all 0.3s;
+        }
+
+        .form-input:focus, .form-select:focus, .form-textarea:focus {
+            outline: none;
+            border-color: #FACC15;
+            background: rgba(15, 15, 15, 0.8);
+        }
+
+        .form-textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .form-actions {
+            display: flex;
+            gap: 12px;
+            margin-top: 32px;
+        }
+
+        .btn-secondary {
+            flex: 1;
+            padding: 14px 28px;
+            border-radius: 12px;
+            border: 1px solid rgba(250, 204, 21, 0.3);
+            background: transparent;
+            color: #FACC15;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(250, 204, 21, 0.1);
+        }
+
+        /* Loading State */
+        .loading-spinner {
+            display: inline-block;
+            width: 16px;
+            height: 16px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-top-color: #FFFFFF;
+            border-radius: 50%;
+            animation: spin 0.6s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .sidebar {
+                transform: translateX(-100%);
+            }
+
+            .sidebar.visible {
+                transform: translateX(0);
+            }
+
+            .main-content {
+                margin-left: 0;
+                padding: 20px;
+                width: 100%;
+            }
+
+            .header {
+                padding: 0 16px;
+            }
+
+            .barber-info {
+                display: none;
+            }
+
+            .menu-btn {
+                display: flex;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .appointments-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .section-title {
+                font-size: 24px;
+            }
+        }
+
+        /* Overlay for mobile menu */
+        .overlay {
+            display: none;
+            position: fixed;
+            top: 70px;
+            left: 0;
+            width: 100%;
+            height: calc(100% - 70px);
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 998;
+        }
+
+        .overlay.active {
+            display: block;
+        }
+    </style>
+    <style>@view-transition { navigation: auto; }</style>
+    <script src="https://cdn.tailwindcss.com" type="text/javascript"></script>
+</head>
+<body><!-- Header -->
+<header class="header">
+    <div class="logo-container">
+        <div class="logo-square"><i class="fas fa-cut"></i>
+        </div><span class="brand-text" id="headerBrandName">BarberConnect</span>
+    </div>
+    <div class="header-actions">
+        <div class="barber-info">
+            <div class="barber-avatar" id="barberAvatar">
+                CS
+            </div><span class="barber-name" id="barberNameDisplay">Carlos Silva</span>
+        </div><button class="notification-btn" id="notificationBtn"> <i class="fas fa-bell"></i> <span class="notification-badge" id="notificationBadge">0</span> </button> <button class="menu-btn" id="menuBtn"> <i class="fas fa-bars"></i> </button>
+    </div>
+</header><!-- Sidebar -->
+<nav class="sidebar" id="sidebar">
+    <div class="menu-item active" data-section="dashboard"><i class="fas fa-chart-line"></i> <span id="menuDashboard">Dashboard</span>
+    </div>
+    <div class="menu-item" data-section="appointments"><i class="fas fa-calendar-check"></i> <span>Agendamentos</span>
+    </div>
+    <div class="menu-item" data-section="clients"><i class="fas fa-users"></i> <span>Clientes</span>
+    </div>
+    <div class="menu-item" data-section="products"><i class="fas fa-shopping-bag"></i> <span>Produtos Comprados</span>
+    </div>
+    <div class="menu-item" data-section="stats"><i class="fas fa-chart-bar"></i> <span>Estatísticas</span>
+    </div>
+    <div class="menu-item" data-section="settings"><i class="fas fa-cog"></i> <span>Configurações</span>
+    </div>
+</nav>
+<div class="overlay" id="overlay"></div><!-- Main Content -->
+<main class="main-content" id="mainContent"><!-- Dashboard Section -->
+    <section class="section active" id="dashboard">
+        <div class="section-header">
+            <h1 class="section-title" id="dashboardTitle">Dashboard</h1>
+            <p class="section-subtitle">Visão geral dos seus agendamentos e estatísticas</p>
+        </div>
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-header">
+                    <div class="stat-icon"><i class="fas fa-calendar"></i>
+                    </div>
+                </div>
+                <div class="stat-value" id="statPending">
+                    0
+                </div>
+                <div class="stat-label">
+                    Agendamentos Pendentes
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-header">
+                    <div class="stat-icon"><i class="fas fa-check-circle"></i>
+                    </div>
+                </div>
+                <div class="stat-value" id="statAccepted">
+                    0
+                </div>
+                <div class="stat-label">
+                    Agendamentos Aceitos
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-header">
+                    <div class="stat-icon"><i class="fas fa-star"></i>
+                    </div>
+                </div>
+                <div class="stat-value" id="statCompleted">
+                    0
+                </div>
+                <div class="stat-label">
+                    Serviços Concluídos
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-header">
+                    <div class="stat-icon"><i class="fas fa-dollar-sign"></i>
+                    </div>
+                </div>
+                <div class="stat-value" id="statRevenue">
+                    R$ 0
+                </div>
+                <div class="stat-label">
+                    Receita Total
+                </div>
+            </div>
+        </div>
+        <div class="notifications-panel">
+            <h2 class="section-title" id="notificationsTitle" style="font-size: 20px; margin-bottom: 20px;">Notificações Recentes</h2>
+            <div id="notificationsList"></div>
+        </div>
+    </section><!-- Appointments Section -->
+    <section class="section" id="appointments">
+        <div class="section-header">
+            <h1 class="section-title" id="appointmentsTitle">Agendamentos Ativos</h1>
+            <p class="section-subtitle">Gerencie seus agendamentos pendentes e aceitos</p>
+        </div>
+        <div style="margin-bottom: 24px;"><button class="btn-primary" id="addAppointmentBtn"> <i class="fas fa-plus"></i> Novo Agendamento </button>
+        </div>
+        <div id="addAppointmentForm" style="display: none; margin-bottom: 32px;">
+            <div class="add-form">
+                <h2 style="font-size: 20px; font-weight: 700; margin-bottom: 24px;">Novo Agendamento</h2>
+                <form id="appointmentForm">
+                    <div class="form-group"><label class="form-label" for="clientName">Nome do Cliente</label> <input type="text" id="clientName" class="form-input" placeholder="Ex: João Silva" required>
+                    </div>
+                    <div class="form-group"><label class="form-label" for="clientPhone">Telefone</label> <input type="tel" id="clientPhone" class="form-input" placeholder="(11) 99999-9999" required>
+                    </div>
+                    <div class="form-group"><label class="form-label" for="serviceType">Tipo de Serviço</label> <select id="serviceType" class="form-select" required> <option value="">Selecione o serviço</option> <option value="Corte Degradê">Corte Degradê</option> <option value="Corte + Barba">Corte + Barba</option> <option value="Barba">Apenas Barba</option> <option value="Corte Social">Corte Social</option> <option value="Corte Americano">Corte Americano</option> </select>
+                    </div>
+                    <div class="form-group"><label class="form-label" for="serviceDate">Data</label> <input type="date" id="serviceDate" class="form-input" required>
+                    </div>
+                    <div class="form-group"><label class="form-label" for="serviceTime">Horário</label> <input type="time" id="serviceTime" class="form-input" required>
+                    </div>
+                    <div class="form-group"><label class="form-label" for="servicePrice">Valor (R$)</label> <input type="number" id="servicePrice" class="form-input" placeholder="50.00" step="0.01" required>
+                    </div>
+                    <div class="form-group"><label class="form-label" for="products">Produtos (opcional)</label> <input type="text" id="products" class="form-input" placeholder="Ex: Pomada BlackStyle, Shampoo Premium">
+                    </div>
+                    <div class="form-group"><label class="form-label" for="observations">Observações</label> <textarea id="observations" class="form-textarea" placeholder="Observações adicionais..."></textarea>
+                    </div>
+                    <div class="form-actions"><button type="button" class="btn-secondary" id="cancelFormBtn">Cancelar</button> <button type="submit" class="btn-primary" style="flex: 1;"> <i class="fas fa-check"></i> Criar Agendamento </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+        <div class="appointments-grid" id="appointmentsGrid"></div>
+    </section><!-- Clients Section -->
+    <section class="section" id="clients">
+        <div class="section-header">
+            <h1 class="section-title">Clientes</h1>
+            <p class="section-subtitle">Visualize o histórico dos seus clientes</p>
+        </div>
+        <div class="empty-state">
+            <div class="empty-icon"><i class="fas fa-users"></i>
+            </div>
+            <h3 class="empty-title">Em Desenvolvimento</h3>
+            <p class="empty-text">A gestão de clientes estará disponível em breve</p>
+        </div>
+    </section><!-- Products Section -->
+    <section class="section" id="products">
+        <div class="section-header">
+            <h1 class="section-title">Produtos Comprados</h1>
+            <p class="section-subtitle">Acompanhe os produtos vendidos</p>
+        </div>
+        <div id="productsGrid"></div>
+    </section><!-- Stats Section -->
+    <section class="section" id="stats">
+        <div class="section-header">
+            <h1 class="section-title">Estatísticas</h1>
+            <p class="section-subtitle">Análise detalhada do seu desempenho</p>
+        </div>
+        <div class="empty-state">
+            <div class="empty-icon"><i class="fas fa-chart-bar"></i>
+            </div>
+            <h3 class="empty-title">Em Desenvolvimento</h3>
+            <p class="empty-text">Gr��ficos e estatísticas estarão disponíveis em breve</p>
+        </div>
+    </section><!-- Settings Section -->
+    <section class="section" id="settings">
+        <div class="section-header">
+            <h1 class="section-title">Configurações</h1>
+            <p class="section-subtitle">Personalize suas preferências</p>
+        </div>
+        <div class="empty-state">
+            <div class="empty-icon"><i class="fas fa-cog"></i>
+            </div>
+            <h3 class="empty-title">Em Desenvolvimento</h3>
+            <p class="empty-text">Configurações estarão disponíveis em breve</p>
+        </div>
+    </section>
+</main>
+<script>
+    // Configuration
+    const defaultConfig = {
+        brand_name: "BarberConnect",
+        barber_name: "Carlos Silva",
+        dashboard_title: "Dashboard",
+        notifications_title: "Notificações Recentes",
+        appointments_title: "Agendamentos Ativos",
+        background_color: "#0F0F0F",
+        surface_color: "#1A1A1A",
+        text_color: "#FFFFFF",
+        accent_color: "#FACC15",
+        secondary_text_color: "#A1A1AA"
+    };
+
+    let appointments = [];
+    let currentSection = 'dashboard';
+
+    // Data Handler
+    const dataHandler = {
+        onDataChanged(data) {
+            appointments = data;
+            updateStats();
+            renderAppointments();
+            renderNotifications();
+            renderProducts();
+        }
+    };
+
+    // Seed example data only once
+    async function seedExampleData() {
+        const hasData = localStorage.getItem('barber_data_seeded');
+        if (hasData || appointments.length > 0) return;
+
+        const exampleAppointments = [
+            {
+                id: 'example1',
+                client_name: 'Rafael Mendes',
+                client_phone: '(11) 98765-4321',
+                client_avatar: '',
+                service_type: 'Corte Degradê',
+                service_date: new Date(Date.now() + 2 * 24 * 60 * 60 * 1000).toISOString().split('T')[0],
+                service_time: '14:30',
+                observations: 'Cliente quer degradê bem baixo nas laterais',
+                products: 'Pomada BlackStyle, Óleo para Barba Premium',
+                total_price: 75.00,
+                status: 'pending',
+                created_at: new Date().toISOString()
+            },
+            {
+                id: 'example2',
+                client_name: 'Lucas Santos',
+                client_phone: '(11) 97654-3210',
+                client_avatar: '',
+                service_type: 'Corte + Barba',
+                service_date: new Date(Date.now() + 1 * 24 * 60 * 60 * 1000).toISOString().split('T')[0],
+                service_time: '10:00',
+                observations: 'Cliente quer manter o mesmo estilo',
+                products: 'Shampoo Anti-Resíduo, Cera Modeladora Strong',
+                total_price: 90.00,
+                status: 'accepted',
+                created_at: new Date(Date.now() - 2 * 60 * 60 * 1000).toISOString()
+            },
+            {
+                id: 'example3',
+                client_name: 'Pedro Almeida',
+                client_phone: '(11) 96543-2109',
+                client_avatar: '',
+                service_type: 'Corte Social',
+                service_date: new Date(Date.now() - 1 * 24 * 60 * 60 * 1000).toISOString().split('T')[0],
+                service_time: '16:00',
+                observations: '',
+                products: 'Gel Fixador Extra Forte, Tônico Capilar',
+                total_price: 55.00,
+                status: 'completed',
+                created_at: new Date(Date.now() - 25 * 60 * 60 * 1000).toISOString()
+            },
+            {
+                id: 'example4',
+                client_name: 'Thiago Costa',
+                client_phone: '(11) 95432-1098',
+                client_avatar: '',
+                service_type: 'Barba',
+                service_date: new Date(Date.now() - 2 * 24 * 60 * 60 * 1000).toISOString().split('T')[0],
+                service_time: '11:30',
+                observations: 'Cliente quer barba alinhada e bem desenhada',
+                products: 'Balm Pós-Barba, Navalha Profissional',
+                total_price: 45.00,
+                status: 'completed',
+                created_at: new Date(Date.now() - 50 * 60 * 60 * 1000).toISOString()
+            },
+            {
+                id: 'example5',
+                client_name: 'Gabriel Ferreira',
+                client_phone: '(11) 94321-0987',
+                client_avatar: '',
+                service_type: 'Corte Americano',
+                service_date: new Date(Date.now() + 3 * 24 * 60 * 60 * 1000).toISOString().split('T')[0],
+                service_time: '15:00',
+                observations: 'Primeira vez do cliente na barbearia',
+                products: 'Kit Completo Manutenção (Pomada + Shampoo + Pente)',
+                total_price: 120.00,
+                status: 'accepted',
+                created_at: new Date(Date.now() - 3 * 60 * 60 * 1000).toISOString()
+            }
+        ];
+
+        for (const appointment of exampleAppointments) {
+            await window.dataSdk.create(appointment);
+        }
+
+        localStorage.setItem('barber_data_seeded', 'true');
+    }
+
+    // Initialize SDKs
+    async function initApp() {
+        const dataResult = await window.dataSdk.init(dataHandler);
+        if (!dataResult.isOk) {
+            console.error("Failed to initialize data SDK");
+        }
+
+        if (window.elementSdk) {
+            window.elementSdk.init({
+                defaultConfig,
+                onConfigChange: async (config) => {
+                    const brandName = config.brand_name || defaultConfig.brand_name;
+                    const barberName = config.barber_name || defaultConfig.barber_name;
+                    const dashboardTitle = config.dashboard_title || defaultConfig.dashboard_title;
+                    const notificationsTitle = config.notifications_title || defaultConfig.notifications_title;
+                    const appointmentsTitle = config.appointments_title || defaultConfig.appointments_title;
+                    const backgroundColor = config.background_color || defaultConfig.background_color;
+                    const surfaceColor = config.surface_color || defaultConfig.surface_color;
+                    const textColor = config.text_color || defaultConfig.text_color;
+                    const accentColor = config.accent_color || defaultConfig.accent_color;
+
+                    document.getElementById('headerBrandName').textContent = brandName;
+                    document.getElementById('barberNameDisplay').textContent = barberName;
+                    document.getElementById('dashboardTitle').textContent = dashboardTitle;
+                    document.getElementById('notificationsTitle').textContent = notificationsTitle;
+                    document.getElementById('appointmentsTitle').textContent = appointmentsTitle;
+
+                    const initials = barberName.split(' ').map(n => n[0]).join('').substring(0, 2).toUpperCase();
+                    document.getElementById('barberAvatar').textContent = initials;
+
+                    document.body.style.background = `linear-gradient(135deg, ${backgroundColor} 0%, ${surfaceColor} 100%)`;
+                    document.body.style.color = textColor;
+
+                    document.querySelectorAll('.stat-icon, .detail-icon, .notification-icon').forEach(el => {
+                        el.style.color = accentColor;
+                    });
+
+                    document.querySelectorAll('.btn-primary, .btn-complete').forEach(el => {
+                        el.style.background = accentColor;
+                    });
+                },
+                mapToCapabilities: (config) => ({
+                    recolorables: [
+                        {
+                            get: () => config.background_color || defaultConfig.background_color,
+                            set: (value) => {
+                                if (window.elementSdk) {
+                                    window.elementSdk.setConfig({ background_color: value });
+                                }
+                            }
+                        },
+                        {
+                            get: () => config.surface_color || defaultConfig.surface_color,
+                            set: (value) => {
+                                if (window.elementSdk) {
+                                    window.elementSdk.setConfig({ surface_color: value });
+                                }
+                            }
+                        },
+                        {
+                            get: () => config.text_color || defaultConfig.text_color,
+                            set: (value) => {
+                                if (window.elementSdk) {
+                                    window.elementSdk.setConfig({ text_color: value });
+                                }
+                            }
+                        },
+                        {
+                            get: () => config.accent_color || defaultConfig.accent_color,
+                            set: (value) => {
+                                if (window.elementSdk) {
+                                    window.elementSdk.setConfig({ accent_color: value });
+                                }
+                            }
+                        },
+                        {
+                            get: () => config.secondary_text_color || defaultConfig.secondary_text_color,
+                            set: (value) => {
+                                if (window.elementSdk) {
+                                    window.elementSdk.setConfig({ secondary_text_color: value });
+                                }
+                            }
+                        }
+                    ],
+                    borderables: [],
+                    fontEditable: undefined,
+                    fontSizeable: undefined
+                }),
+                mapToEditPanelValues: (config) => new Map([
+                    ["brand_name", config.brand_name || defaultConfig.brand_name],
+                    ["barber_name", config.barber_name || defaultConfig.barber_name],
+                    ["dashboard_title", config.dashboard_title || defaultConfig.dashboard_title],
+                    ["notifications_title", config.notifications_title || defaultConfig.notifications_title],
+                    ["appointments_title", config.appointments_title || defaultConfig.appointments_title]
+                ])
+            });
+        }
+    }
+
+    // Update Statistics
+    function updateStats() {
+        const pending = appointments.filter(a => a.status === 'pending').length;
+        const accepted = appointments.filter(a => a.status === 'accepted').length;
+        const completed = appointments.filter(a => a.status === 'completed').length;
+        const revenue = appointments
+            .filter(a => a.status === 'completed')
+            .reduce((sum, a) => sum + a.total_price, 0);
+
+        document.getElementById('statPending').textContent = pending;
+        document.getElementById('statAccepted').textContent = accepted;
+        document.getElementById('statCompleted').textContent = completed;
+        document.getElementById('statRevenue').textContent = `R$ ${revenue.toFixed(2)}`;
+
+        const newNotifications = appointments.filter(a => a.status === 'pending').length;
+        const badge = document.getElementById('notificationBadge');
+        badge.textContent = newNotifications;
+        badge.style.display = newNotifications > 0 ? 'block' : 'none';
+    }
+
+    // Render Appointments
+    function renderAppointments() {
+        const grid = document.getElementById('appointmentsGrid');
+        const activeAppointments = appointments.filter(a => a.status !== 'completed');
+
+        if (activeAppointments.length === 0) {
+            grid.innerHTML = `
+                    <div class="empty-state" style="grid-column: 1 / -1;">
+                        <div class="empty-icon">
+                            <i class="fas fa-calendar-times"></i>
+                        </div>
+                        <h3 class="empty-title">Nenhum agendamento ativo</h3>
+                        <p class="empty-text">Adicione um novo agendamento para começar</p>
+                    </div>
+                `;
+            return;
+        }
+
+        grid.innerHTML = activeAppointments.map(appointment => {
+            const initials = appointment.client_name.split(' ').map(n => n[0]).join('').substring(0, 2).toUpperCase();
+            const statusClass = `status-${appointment.status.toLowerCase()}`;
+            const statusText = {
+                'pending': 'Pendente',
+                'accepted': 'Aceito',
+                'cancelled': 'Cancelado',
+                'completed': 'Concluído'
+            }[appointment.status];
+
+            const hasProducts = appointment.products && appointment.products.trim().length > 0;
+            const productsList = hasProducts ? appointment.products.split(',').map(p => p.trim()) : [];
+
+            return `
+                    <div class="appointment-card">
+                        <div class="appointment-header">
+                            <div class="client-avatar-large">${initials}</div>
+                            <div class="appointment-info">
+                                <div class="client-name">${appointment.client_name}</div>
+                                <div class="client-phone">
+                                    <i class="fas fa-phone"></i>
+                                    ${appointment.client_phone}
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="appointment-details">
+                            <div class="detail-row">
+                                <div class="detail-icon">
+                                    <i class="fas fa-cut"></i>
+                                </div>
+                                <div class="detail-text">
+                                    <div class="detail-label">Serviço</div>
+                                    <div class="detail-value">${appointment.service_type}</div>
+                                </div>
+                            </div>
+
+                            <div class="detail-row">
+                                <div class="detail-icon">
+                                    <i class="fas fa-calendar"></i>
+                                </div>
+                                <div class="detail-text">
+                                    <div class="detail-label">Data e Hora</div>
+                                    <div class="detail-value">${formatDate(appointment.service_date)} às ${appointment.service_time}</div>
+                                </div>
+                            </div>
+
+                            <div class="detail-row">
+                                <div class="detail-icon">
+                                    <i class="fas fa-dollar-sign"></i>
+                                </div>
+                                <div class="detail-text">
+                                    <div class="detail-label">Valor</div>
+                                    <div class="detail-value">R$ ${appointment.total_price.toFixed(2)}</div>
+                                </div>
+                            </div>
+
+                            ${appointment.observations ? `
+                                <div class="detail-row">
+                                    <div class="detail-icon">
+                                        <i class="fas fa-comment"></i>
+                                    </div>
+                                    <div class="detail-text">
+                                        <div class="detail-label">Observações</div>
+                                        <div class="detail-value">${appointment.observations}</div>
+                                    </div>
+                                </div>
+                            ` : ''}
+                        </div>
+
+                        ${hasProducts ? `
+                            <div class="products-section">
+                                <div class="products-title">
+                                    <i class="fas fa-shopping-bag"></i>
+                                    Produtos Comprados
+                                </div>
+                                ${productsList.map(product => `<div class="product-item">${product}</div>`).join('')}
+                            </div>
+                        ` : ''}
+
+                        <div class="status-badge ${statusClass}">${statusText}</div>
+
+                        <div class="appointment-actions">
+                            ${appointment.status === 'pending' ? `
+                                <button class="action-btn btn-accept" onclick="updateStatus('${appointment.__backendId}', 'accepted')">
+                                    <i class="fas fa-check"></i>
+                                    Aceitar
+                                </button>
+                                <button class="action-btn btn-cancel" onclick="updateStatus('${appointment.__backendId}', 'cancelled')">
+                                    <i class="fas fa-times"></i>
+                                    Recusar
+                                </button>
+                            ` : ''}
+                            ${appointment.status === 'accepted' ? `
+                                <button class="action-btn btn-complete" onclick="updateStatus('${appointment.__backendId}', 'completed')">
+                                    <i class="fas fa-check-circle"></i>
+                                    Concluir Serviço
+                                </button>
+                            ` : ''}
+                        </div>
+                    </div>
+                `;
+        }).join('');
+    }
+
+    // Render Notifications
+    function renderNotifications() {
+        const list = document.getElementById('notificationsList');
+        const recentAppointments = [...appointments]
+            .sort((a, b) => new Date(b.created_at) - new Date(a.created_at))
+            .slice(0, 5);
+
+        if (recentAppointments.length === 0) {
+            list.innerHTML = `
+                    <div class="empty-state">
+                        <div class="empty-icon" style="width: 60px; height: 60px; font-size: 28px; margin-bottom: 16px;">
+                            <i class="fas fa-bell-slash"></i>
+                        </div>
+                        <h3 class="empty-title" style="font-size: 16px; margin-bottom: 4px;">Nenhuma notificação</h3>
+                        <p class="empty-text" style="font-size: 14px; margin-bottom: 0;">Você está em dia!</p>
+                    </div>
+                `;
+            return;
+        }
+
+        list.innerHTML = recentAppointments.map(appointment => {
+            const icon = {
+                'pending': 'fa-clock',
+                'accepted': 'fa-check-circle',
+                'cancelled': 'fa-times-circle',
+                'completed': 'fa-star'
+            }[appointment.status];
+
+            const message = {
+                'pending': `Novo agendamento recebido de ${appointment.client_name} para ${formatDate(appointment.service_date)} às ${appointment.service_time}`,
+                'accepted': `Agendamento de ${appointment.client_name} foi aceito`,
+                'cancelled': `Agendamento de ${appointment.client_name} foi cancelado`,
+                'completed': `Serviço concluído para ${appointment.client_name}`
+            }[appointment.status];
+
+            return `
+                    <div class="notification-item">
+                        <div class="notification-icon">
+                            <i class="fas ${icon}"></i>
+                        </div>
+                        <div class="notification-content">
+                            <div class="notification-title">${appointment.service_type}</div>
+                            <div class="notification-text">${message}</div>
+                        </div>
+                    </div>
+                `;
+        }).join('');
+    }
+
+    // Render Products
+    function renderProducts() {
+        const grid = document.getElementById('productsGrid');
+        const appointmentsWithProducts = appointments.filter(a => a.products && a.products.trim().length > 0);
+
+        if (appointmentsWithProducts.length === 0) {
+            grid.innerHTML = `
+                    <div class="empty-state">
+                        <div class="empty-icon">
+                            <i class="fas fa-shopping-bag"></i>
+                        </div>
+                        <h3 class="empty-title">Nenhum produto vendido</h3>
+                        <p class="empty-text">Os produtos comprados aparecerão aqui</p>
+                    </div>
+                `;
+            return;
+        }
+
+        grid.innerHTML = `
+                <div style="background: rgba(26, 26, 26, 0.8); border: 1px solid rgba(250, 204, 21, 0.2); border-radius: 16px; padding: 24px;">
+                    ${appointmentsWithProducts.map(appointment => {
+            const products = appointment.products.split(',').map(p => p.trim());
+            return `
+                            <div style="margin-bottom: 24px; padding-bottom: 24px; border-bottom: 1px solid rgba(250, 204, 21, 0.1);">
+                                <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 12px;">
+                                    <div class="client-avatar-large" style="width: 40px; height: 40px; font-size: 16px;">
+                                        ${appointment.client_name.split(' ').map(n => n[0]).join('').substring(0, 2).toUpperCase()}
+                                    </div>
+                                    <div>
+                                        <div style="font-weight: 700; color: #FFFFFF;">${appointment.client_name}</div>
+                                        <div style="font-size: 14px; color: #A1A1AA;">${formatDate(appointment.service_date)}</div>
+                                    </div>
+                                </div>
+                                <div style="margin-left: 52px;">
+                                    ${products.map(product => `
+                                        <div style="display: flex; align-items: center; justify-content: space-between; padding: 8px 0;">
+                                            <div style="display: flex; align-items: center; gap: 8px;">
+                                                <i class="fas fa-box" style="color: #FACC15;"></i>
+                                                <span style="color: #FFFFFF;">${product}</span>
+                                            </div>
+                                        </div>
+                                    `).join('')}
+                                </div>
+                            </div>
+                        `;
+        }).join('')}
+                </div>
+            `;
+    }
+
+    // Update Status
+    async function updateStatus(backendId, newStatus) {
+        const appointment = appointments.find(a => a.__backendId === backendId);
+        if (!appointment) return;
+
+        const updatedAppointment = { ...appointment, status: newStatus };
+        const result = await window.dataSdk.update(updatedAppointment);
+
+        if (!result.isOk) {
+            showToast('Erro ao atualizar status', 'error');
+        }
+    }
+
+    // Format Date
+    function formatDate(dateString) {
+        const date = new Date(dateString);
+        return date.toLocaleDateString('pt-BR');
+    }
+
+    // Show Toast
+    function showToast(message, type = 'success') {
+        const toast = document.createElement('div');
+        toast.style.cssText = `
+                position: fixed;
+                top: 90px;
+                right: 24px;
+                background: ${type === 'success' ? 'rgba(16, 185, 129, 0.95)' : 'rgba(239, 68, 68, 0.95)'};
+                color: white;
+                padding: 16px 24px;
+                border-radius: 12px;
+                box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+                z-index: 10000;
+                animation: slideIn 0.3s ease-out;
+                backdrop-filter: blur(20px);
+            `;
+        toast.textContent = message;
+        document.body.appendChild(toast);
+        setTimeout(() => toast.remove(), 3000);
+    }
+
+    // Navigation
+    document.querySelectorAll('.menu-item').forEach(item => {
+        item.addEventListener('click', () => {
+            const section = item.dataset.section;
+
+            document.querySelectorAll('.menu-item').forEach(mi => mi.classList.remove('active'));
+            item.classList.add('active');
+
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            document.getElementById(section).classList.add('active');
+
+            if (window.innerWidth <= 768) {
+                document.getElementById('sidebar').classList.remove('visible');
+                document.getElementById('overlay').classList.remove('active');
+            }
+        });
+    });
+
+    // Mobile Menu
+    document.getElementById('menuBtn').addEventListener('click', () => {
+        document.getElementById('sidebar').classList.toggle('visible');
+        document.getElementById('overlay').classList.toggle('active');
+    });
+
+    document.getElementById('overlay').addEventListener('click', () => {
+        document.getElementById('sidebar').classList.remove('visible');
+        document.getElementById('overlay').classList.remove('active');
+    });
+
+    // Add Appointment Form
+    document.getElementById('addAppointmentBtn').addEventListener('click', () => {
+        document.getElementById('addAppointmentForm').style.display = 'block';
+        document.getElementById('appointmentsGrid').style.display = 'none';
+    });
+
+    document.getElementById('cancelFormBtn').addEventListener('click', () => {
+        document.getElementById('addAppointmentForm').style.display = 'none';
+        document.getElementById('appointmentsGrid').style.display = 'grid';
+        document.getElementById('appointmentForm').reset();
+    });
+
+    document.getElementById('appointmentForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+
+        if (appointments.length >= 999) {
+            showToast('Limite de 999 agendamentos atingido. Delete alguns agendamentos primeiro.', 'error');
+            return;
+        }
+
+        const formData = {
+            id: Date.now().toString(),
+            client_name: document.getElementById('clientName').value,
+            client_phone: document.getElementById('clientPhone').value,
+            client_avatar: '',
+            service_type: document.getElementById('serviceType').value,
+            service_date: document.getElementById('serviceDate').value,
+            service_time: document.getElementById('serviceTime').value,
+            observations: document.getElementById('observations').value,
+            products: document.getElementById('products').value,
+            total_price: parseFloat(document.getElementById('servicePrice').value),
+            status: 'pending',
+            created_at: new Date().toISOString()
+        };
+
+        const result = await window.dataSdk.create(formData);
+
+        if (result.isOk) {
+            showToast('Agendamento criado com sucesso!', 'success');
+            document.getElementById('addAppointmentForm').style.display = 'none';
+            document.getElementById('appointmentsGrid').style.display = 'grid';
+            document.getElementById('appointmentForm').reset();
+        } else {
+            showToast('Erro ao criar agendamento', 'error');
+        }
+    });
+
+    // Initialize
+    initApp().then(() => {
+        setTimeout(() => seedExampleData(), 500);
+    });
+</script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9a6b99b5245300c9',t:'MTc2NDUxODg3NC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>

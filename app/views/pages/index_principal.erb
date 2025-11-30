@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BarberConnect - Seu Agendamento de Barbearia</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            box-sizing: border-box;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in-up {
+            animation: fadeInUp 0.8s ease-out forwards;
+        }
+
+        .hero-gradient {
+            background: linear-gradient(135deg, #1f2937 0%, #111827 100%);
+        }
+
+        .feature-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(251, 191, 36, 0.2);
+        }
+    </style>
+    <style>@view-transition { navigation: auto; }</style>
+    <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+    <script src="/_sdk/element_sdk.js" type="text/javascript"></script>
+</head>
+<body class="bg-gray-900 text-white"><!-- Header -->
+<header class="bg-gray-800/50 backdrop-blur-md border-b border-gray-700/50 sticky top-0 z-50">
+    <div class="container mx-auto px-4 py-4">
+        <div class="flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+                <div class="w-12 h-12 bg-yellow-400 rounded-lg flex items-center justify-center"><i class="fas fa-cut text-black text-xl"></i>
+                </div>
+                <h1 class="text-2xl font-bold text-white">BarberConnect</h1>
+            </div>
+            <nav class="hidden md:flex items-center space-x-6"><a href="#recursos" class="text-gray-300 hover:text-yellow-400 transition-colors">Recursos</a> <a href="#como-funciona" class="text-gray-300 hover:text-yellow-400 transition-colors">Como Funciona</a> <a href="#depoimentos" class="text-gray-300 hover:text-yellow-400 transition-colors">Depoimentos</a>
+            </nav>
+            <div class="flex items-center space-x-3"><a href="/login" class="hidden md:block px-4 py-2 text-yellow-400 hover:text-yellow-300 transition-colors"> Entrar </a> <a href="/register" class="px-5 py-2 bg-yellow-400 text-black font-semibold rounded-lg hover:bg-yellow-500 transition-colors"> Começar Agora </a>
+            </div>
+        </div>
+    </div>
+</header><!-- Hero Section -->
+<section class="hero-gradient py-20 md:py-32">
+    <div class="container mx-auto px-4">
+        <div class="max-w-4xl mx-auto text-center fade-in-up">
+            <h2 class="text-4xl md:text-6xl font-bold mb-6 leading-tight">Agende seu Corte com os <span class="text-yellow-400">Melhores Barbeiros</span></h2>
+            <p class="text-xl text-gray-300 mb-10 leading-relaxed">Encontre barbearias próximas, escolha seu profissional favorito e agende seu horário em poucos cliques. Simples, rápido e sem complicação.</p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center"><a href="/register" class="px-8 py-4 bg-yellow-400 text-black font-bold rounded-lg hover:bg-yellow-500 transition-all transform hover:scale-105 text-lg"> <i class="fas fa-calendar-check mr-2"></i> Criar Conta Grátis </a> <a href="#como-funciona" class="px-8 py-4 bg-gray-700 text-white font-bold rounded-lg hover:bg-gray-600 transition-all text-lg"> <i class="fas fa-play-circle mr-2"></i> Ver Como Funciona </a>
+            </div>
+            <div class="mt-16 grid grid-cols-3 gap-8 max-w-2xl mx-auto">
+                <div class="text-center">
+                    <div class="text-3xl font-bold text-yellow-400 mb-2">
+                        500+
+                    </div>
+                    <div class="text-gray-400 text-sm">
+                        Barbearias
+                    </div>
+                </div>
+                <div class="text-center">
+                    <div class="text-3xl font-bold text-yellow-400 mb-2">
+                        10k+
+                    </div>
+                    <div class="text-gray-400 text-sm">
+                        Clientes Felizes
+                    </div>
+                </div>
+                <div class="text-center">
+                    <div class="text-3xl font-bold text-yellow-400 mb-2">
+                        50k+
+                    </div>
+                    <div class="text-gray-400 text-sm">
+                        Agendamentos
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section><!-- Features Section -->
+<section id="recursos" class="py-20 bg-gray-800">
+    <div class="container mx-auto px-4">
+        <div class="text-center mb-16">
+            <h3 class="text-3xl md:text-4xl font-bold mb-4">Recursos que Facilitam sua Vida</h3>
+            <p class="text-gray-400 text-lg">Tudo que você precisa em um só lugar</p>
+        </div>
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
+            <div class="feature-card bg-gray-900 p-8 rounded-xl border border-gray-700">
+                <div class="w-14 h-14 bg-yellow-400/20 rounded-lg flex items-center justify-center mb-5"><i class="fas fa-map-marker-alt text-yellow-400 text-2xl"></i>
+                </div>
+                <h4 class="text-xl font-bold mb-3">Barbearias Por Perto</h4>
+                <p class="text-gray-400">Encontre as melhores barbearias próximas a você com avaliações reais de clientes.</p>
+            </div>
+            <div class="feature-card bg-gray-900 p-8 rounded-xl border border-gray-700">
+                <div class="w-14 h-14 bg-yellow-400/20 rounded-lg flex items-center justify-center mb-5"><i class="fas fa-calendar-alt text-yellow-400 text-2xl"></i>
+                </div>
+                <h4 class="text-xl font-bold mb-3">Agendamento Fácil</h4>
+                <p class="text-gray-400">Agende seu horário em segundos. Escolha o dia, hora e profissional de sua preferência.</p>
+            </div>
+            <div class="feature-card bg-gray-900 p-8 rounded-xl border border-gray-700">
+                <div class="w-14 h-14 bg-yellow-400/20 rounded-lg flex items-center justify-center mb-5"><i class="fas fa-heart text-yellow-400 text-2xl"></i>
+                </div>
+                <h4 class="text-xl font-bold mb-3">Seus Favoritos</h4>
+                <p class="text-gray-400">Salve suas barbearias e profissionais favoritos para agendar ainda mais rápido.</p>
+            </div>
+            <div class="feature-card bg-gray-900 p-8 rounded-xl border border-gray-700">
+                <div class="w-14 h-14 bg-yellow-400/20 rounded-lg flex items-center justify-center mb-5"><i class="fas fa-bell text-yellow-400 text-2xl"></i>
+                </div>
+                <h4 class="text-xl font-bold mb-3">Lembretes Automáticos</h4>
+                <p class="text-gray-400">Receba notificações antes do seu horário para nunca mais esquecer um compromisso.</p>
+            </div>
+            <div class="feature-card bg-gray-900 p-8 rounded-xl border border-gray-700">
+                <div class="w-14 h-14 bg-yellow-400/20 rounded-lg flex items-center justify-center mb-5"><i class="fas fa-star text-yellow-400 text-2xl"></i>
+                </div>
+                <h4 class="text-xl font-bold mb-3">Avaliações Reais</h4>
+                <p class="text-gray-400">Veja avaliações e comentários de outros clientes antes de escolher.</p>
+            </div>
+            <div class="feature-card bg-gray-900 p-8 rounded-xl border border-gray-700">
+                <div class="w-14 h-14 bg-yellow-400/20 rounded-lg flex items-center justify-center mb-5"><i class="fas fa-mobile-alt text-yellow-400 text-2xl"></i>
+                </div>
+                <h4 class="text-xl font-bold mb-3">100% Mobile</h4>
+                <p class="text-gray-400">Use em qualquer dispositivo. Interface responsiva e otimizada para celular.</p>
+            </div>
+        </div>
+    </div>
+</section><!-- How It Works Section -->
+<section id="como-funciona" class="py-20 bg-gray-900">
+    <div class="container mx-auto px-4">
+        <div class="text-center mb-16">
+            <h3 class="text-3xl md:text-4xl font-bold mb-4">Como Funciona?</h3>
+            <p class="text-gray-400 text-lg">Apenas 3 passos simples</p>
+        </div>
+        <div class="max-w-4xl mx-auto">
+            <div class="relative">
+                <div class="hidden md:block absolute left-1/2 top-0 bottom-0 w-1 bg-yellow-400/30 transform -translate-x-1/2"></div>
+                <div class="space-y-12">
+                    <div class="flex flex-col md:flex-row items-center gap-8">
+                        <div class="flex-1 md:text-right">
+                            <div class="bg-gray-800 p-6 rounded-xl border border-gray-700">
+                                <h4 class="text-2xl font-bold mb-3">1. Crie sua Conta</h4>
+                                <p class="text-gray-400">Cadastre-se gratuitamente em menos de 1 minuto. Basta informar seu nome, email e criar uma senha.</p>
+                            </div>
+                        </div>
+                        <div class="w-16 h-16 bg-yellow-400 rounded-full flex items-center justify-center font-bold text-black text-xl flex-shrink-0 z-10">
+                            1
+                        </div>
+                        <div class="flex-1"></div>
+                    </div>
+                    <div class="flex flex-col md:flex-row items-center gap-8">
+                        <div class="flex-1"></div>
+                        <div class="w-16 h-16 bg-yellow-400 rounded-full flex items-center justify-center font-bold text-black text-xl flex-shrink-0 z-10">
+                            2
+                        </div>
+                        <div class="flex-1 md:text-left">
+                            <div class="bg-gray-800 p-6 rounded-xl border border-gray-700">
+                                <h4 class="text-2xl font-bold mb-3">2. Encontre sua Barbearia</h4>
+                                <p class="text-gray-400">Navegue pelas barbearias próximas, veja fotos, avaliações e escolha a que mais combina com você.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex flex-col md:flex-row items-center gap-8">
+                        <div class="flex-1 md:text-right">
+                            <div class="bg-gray-800 p-6 rounded-xl border border-gray-700">
+                                <h4 class="text-2xl font-bold mb-3">3. Agende seu Horário</h4>
+                                <p class="text-gray-400">Escolha o profissional, o serviço, dia e horário. Pronto! Você receberá uma confirmação instantânea.</p>
+                            </div>
+                        </div>
+                        <div class="w-16 h-16 bg-yellow-400 rounded-full flex items-center justify-center font-bold text-black text-xl flex-shrink-0 z-10">
+                            3
+                        </div>
+                        <div class="flex-1"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="text-center mt-16"><a href="/register" class="inline-block px-8 py-4 bg-yellow-400 text-black font-bold rounded-lg hover:bg-yellow-500 transition-all transform hover:scale-105 text-lg"> Começar Agora - É Grátis! </a>
+        </div>
+    </div>
+</section><!-- Testimonials Section -->
+<section id="depoimentos" class="py-20 bg-gray-800">
+    <div class="container mx-auto px-4">
+        <div class="text-center mb-16">
+            <h3 class="text-3xl md:text-4xl font-bold mb-4">O que Nossos Clientes Dizem</h3>
+            <p class="text-gray-400 text-lg">Milhares de pessoas já estão usando</p>
+        </div>
+        <div class="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+            <div class="bg-gray-900 p-6 rounded-xl border border-gray-700">
+                <div class="flex items-center mb-4">
+                    <div class="flex text-yellow-400"><i class="fas fa-star"></i> <i class="fas fa-star"></i> <i class="fas fa-star"></i> <i class="fas fa-star"></i> <i class="fas fa-star"></i>
+                    </div>
+                </div>
+                <p class="text-gray-300 mb-4">"Aplicativo perfeito! Nunca mais perdi tempo ligando pra barbearia. Agora marco tudo pelo celular em segundos."</p>
+                <div class="flex items-center">
+                    <div class="w-10 h-10 bg-yellow-400 rounded-full flex items-center justify-center font-bold text-black mr-3">
+                        RC
+                    </div>
+                    <div>
+                        <div class="font-semibold">
+                            Rafael Costa
+                        </div>
+                        <div class="text-sm text-gray-400">
+                            São Paulo, SP
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="bg-gray-900 p-6 rounded-xl border border-gray-700">
+                <div class="flex items-center mb-4">
+                    <div class="flex text-yellow-400"><i class="fas fa-star"></i> <i class="fas fa-star"></i> <i class="fas fa-star"></i> <i class="fas fa-star"></i> <i class="fas fa-star"></i>
+                    </div>
+                </div>
+                <p class="text-gray-300 mb-4">"Facilidade absurda! Encontrei barbearias ótimas perto de casa que eu nem conhecia. Super recomendo!"</p>
+                <div class="flex items-center">
+                    <div class="w-10 h-10 bg-yellow-400 rounded-full flex items-center justify-center font-bold text-black mr-3">
+                        MS
+                    </div>
+                    <div>
+                        <div class="font-semibold">
+                            Marcelo Silva
+                        </div>
+                        <div class="text-sm text-gray-400">
+                            Rio de Janeiro, RJ
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="bg-gray-900 p-6 rounded-xl border border-gray-700">
+                <div class="flex items-center mb-4">
+                    <div class="flex text-yellow-400"><i class="fas fa-star"></i> <i class="fas fa-star"></i> <i class="fas fa-star"></i> <i class="fas fa-star"></i> <i class="fas fa-star"></i>
+                    </div>
+                </div>
+                <p class="text-gray-300 mb-4">"Interface limpa e fácil de usar. Os lembretes me salvaram várias vezes de esquecer o horário marcado."</p>
+                <div class="flex items-center">
+                    <div class="w-10 h-10 bg-yellow-400 rounded-full flex items-center justify-center font-bold text-black mr-3">
+                        LO
+                    </div>
+                    <div>
+                        <div class="font-semibold">
+                            Lucas Oliveira
+                        </div>
+                        <div class="text-sm text-gray-400">
+                            Belo Horizonte, MG
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section><!-- CTA Section -->
+<section class="py-20 bg-gradient-to-r from-yellow-400 to-yellow-500">
+    <div class="container mx-auto px-4 text-center">
+        <h3 class="text-3xl md:text-4xl font-bold text-black mb-6">Pronto para Transformar sua Experiência com Barbearia?</h3>
+        <p class="text-xl text-gray-900 mb-8 max-w-2xl mx-auto">Junte-se a milhares de pessoas que já estão economizando tempo e marcando seus cortes de forma inteligente.</p><a href="/register" class="inline-block px-10 py-4 bg-black text-white font-bold rounded-lg hover:bg-gray-900 transition-all transform hover:scale-105 text-lg"> <i class="fas fa-rocket mr-2"></i> Começar Gratuitamente </a>
+    </div>
+</section><!-- Footer -->
+<footer class="bg-gray-950 py-12 border-t border-gray-800">
+    <div class="container mx-auto px-4">
+        <div class="grid md:grid-cols-4 gap-8 mb-8">
+            <div>
+                <div class="flex items-center space-x-3 mb-4">
+                    <div class="w-10 h-10 bg-yellow-400 rounded-lg flex items-center justify-center"><i class="fas fa-cut text-black text-lg"></i>
+                    </div>
+                    <h4 class="text-xl font-bold">BarberConnect</h4>
+                </div>
+                <p class="text-gray-400 text-sm">A forma mais fácil de agendar seu corte de cabelo.</p>
+            </div>
+            <div>
+                <h5 class="font-bold mb-4">Produto</h5>
+                <ul class="space-y-2 text-gray-400 text-sm">
+                    <li><a href="#recursos" class="hover:text-yellow-400 transition-colors">Recursos</a></li>
+                    <li><a href="#como-funciona" class="hover:text-yellow-400 transition-colors">Como Funciona</a></li>
+                    <li><a href="#depoimentos" class="hover:text-yellow-400 transition-colors">Depoimentos</a></li>
+                </ul>
+            </div>
+            <div>
+                <h5 class="font-bold mb-4">Empresa</h5>
+                <ul class="space-y-2 text-gray-400 text-sm">
+                    <li><a href="#" class="hover:text-yellow-400 transition-colors">Sobre Nós</a></li>
+                    <li><a href="#" class="hover:text-yellow-400 transition-colors">Contato</a></li>
+                    <li><a href="#" class="hover:text-yellow-400 transition-colors">Parceiros</a></li>
+                </ul>
+            </div>
+            <div>
+                <h5 class="font-bold mb-4">Siga-nos</h5>
+                <div class="flex space-x-4"><a href="#" class="w-10 h-10 bg-gray-800 rounded-lg flex items-center justify-center hover:bg-yellow-400 hover:text-black transition-all"> <i class="fab fa-instagram"></i> </a> <a href="#" class="w-10 h-10 bg-gray-800 rounded-lg flex items-center justify-center hover:bg-yellow-400 hover:text-black transition-all"> <i class="fab fa-facebook"></i> </a> <a href="#" class="w-10 h-10 bg-gray-800 rounded-lg flex items-center justify-center hover:bg-yellow-400 hover:text-black transition-all"> <i class="fab fa-twitter"></i> </a>
+                </div>
+            </div>
+        </div>
+        <div class="border-t border-gray-800 pt-8 text-center text-gray-400 text-sm">
+            <p>© 2024 BarberConnect. Todos os direitos reservados.</p>
+        </div>
+    </div>
+</footer>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9a62c2ac33e900c9',t:'MTc2NDQyNjE4MC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>

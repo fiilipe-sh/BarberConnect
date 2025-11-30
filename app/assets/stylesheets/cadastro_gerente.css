@@ -1,0 +1,92 @@
+body {
+    box-sizing: border-box;
+}
+.gradient-bg {
+    background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+}
+.gold-gradient {
+    background: linear-gradient(135deg, #d4af37 0%, #ffd700 100%);
+}
+.card-hover {
+    transition: all 0.3s ease;
+}
+.card-hover:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 20px 40px rgba(212, 175, 55, 0.2);
+}
+.auth-container {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #334155 100%);
+}
+.auth-card {
+    backdrop-filter: blur(20px);
+    background: rgba(30, 41, 59, 0.8);
+    border: 1px solid rgba(148, 163, 184, 0.1);
+}
+.input-group {
+    position: relative;
+}
+.input-group input:focus + label,
+.input-group input:not(:placeholder-shown) + label,
+.input-group textarea:focus + label,
+.input-group textarea:not(:placeholder-shown) + label {
+    transform: translateY(-24px) scale(0.8);
+    color: #ffd700;
+}
+.input-group label {
+    position: absolute;
+    left: 12px;
+    top: 12px;
+    transition: all 0.3s ease;
+    pointer-events: none;
+    color: #94a3b8;
+}
+.section {
+    display: none;
+}
+.section.active {
+    display: block;
+}
+.step-indicator {
+    background: rgba(148, 163, 184, 0.2);
+    transition: all 0.3s ease;
+}
+.step-indicator.active {
+    background: linear-gradient(135deg, #d4af37 0%, #ffd700 100%);
+}
+.step-indicator.completed {
+    background: #10b981;
+}
+.notification {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 1001;
+    padding: 16px 24px;
+    border-radius: 8px;
+    color: white;
+    font-weight: 500;
+    transform: translateX(400px);
+    transition: transform 0.3s ease;
+}
+.notification.show {
+    transform: translateX(0);
+}
+.notification.success {
+    background-color: #10b981;
+}
+.notification.error {
+    background-color: #ef4444;
+}
+.image-upload {
+    border: 2px dashed #94a3b8;
+    transition: all 0.3s ease;
+}
+.image-upload:hover {
+    border-color: #ffd700;
+    background-color: rgba(255, 215, 0, 0.05);
+}
+.service-item, .barber-item, .product-item {
+    background: rgba(30, 41, 59, 0.6);
+    border: 1px solid rgba(148, 163, 184, 0.1);
+}

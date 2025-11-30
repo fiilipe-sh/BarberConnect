@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BarberConnect - Plataforma de Barbearias</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="/css/home.css">
+    <script defer src="/js/home.js"></script>
+</head>
+<body class="bg-gray-900 text-white">
+
+<!-- Notification -->
+<div id="notification" class="notification"></div>
+
+<!-- Main App Section -->
+<section id="app" class="section active bg-gray-900">
+    <!-- Header -->
+    <header class="bg-transparent backdrop-blur-md border-b border-gray-800/50 sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-3">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 bg-yellow-400 rounded-lg flex items-center justify-center">
+                        <i class="fas fa-cut text-black text-lg"></i>
+                    </div>
+                    <h1 class="text-xl font-bold text-white">BarberConnect</h1>
+                </div>
+
+                <nav id="navigation" class="hidden md:flex space-x-8">
+                    <a href="#" onclick="showAppSection('home')" class="nav-link text-gray-300 hover:text-white transition-colors text-sm font-medium">Início</a>
+                    <a href="#" onclick="showAppSection('barbershops')" class="nav-link text-gray-300 hover:text-white transition-colors text-sm font-medium">Barbearias</a>
+                    <a href="#" onclick="showAppSection('nearby')" class="nav-link text-gray-300 hover:text-white transition-colors text-sm font-medium">Por Perto</a>
+                    <a href="#" onclick="showAppSection('appointments')" class="nav-link text-gray-300 hover:text-white transition-colors text-sm font-medium">Agendamentos</a>
+                    <a href="#" onclick="showAppSection('favorites')" class="nav-link text-gray-300 hover:text-white transition-colors text-sm font-medium">Favoritos</a>
+                </nav>
+
+                <div id="userInfo" class="relative flex items-center space-x-3">
+                    <img id="userAvatar" src="" alt="Avatar do usuário" class="w-8 h-8 rounded-full">
+                    <span id="userName" class="text-sm">Administrador</span>
+
+                    <!-- Botão de opções -->
+                    <button onclick="toggleOptionsMenu()"
+                            class="text-yellow-400 hover:text-yellow-300 text-lg transition-colors">
+                        <i class="fas fa-ellipsis-v"></i>
+                    </button>
+
+                    <!-- Menu suspenso -->
+                    <div id="optionsMenu"
+                         class="hidden absolute right-0 top-10 bg-gray-800 border border-gray-700 rounded-lg shadow-lg w-44">
+                        <button onclick="goToDashboard()"
+                                class="w-full text-left px-4 py-2 text-gray-200 hover:bg-gray-700 transition-colors">
+                            <i class="fas fa-tachometer-alt mr-2"></i> Painel de controle
+                        </button>
+                        <button onclick="logout()"
+                                class="w-full text-left px-4 py-2 text-red-400 hover:bg-gray-700 transition-colors">
+                            <i class="fas fa-sign-out-alt mr-2"></i> Sair
+                        </button>
+                    </div>
+                </div>
+
+
+            </div>
+
+            <!-- Mobile menu button -->
+            <button class="md:hidden text-white" onclick="toggleMobileMenu()">
+                <i class="fas fa-bars text-xl"></i>
+            </button>
+        </div>
+
+        <!-- Mobile menu -->
+        <div id="mobileMenu" class="hidden md:hidden mt-4 pb-4 border-t border-gray-800/50 pt-4">
+            <nav class="flex flex-col space-y-3">
+                <a href="#" onclick="showAppSection('home')" class="text-gray-300 hover:text-white transition-colors py-2 text-sm">Início</a>
+                <a href="#" onclick="showAppSection('barbershops')" class="text-gray-300 hover:text-white transition-colors py-2 text-sm">Barbearias</a>
+                <a href="#" onclick="showAppSection('nearby')" class="text-gray-300 hover:text-white transition-colors py-2 text-sm">Por Perto</a>
+                <a href="#" onclick="showAppSection('appointments')" class="text-gray-300 hover:text-white transition-colors py-2 text-sm">Agendamentos</a>
+                <a href="#" onclick="showAppSection('favorites')" class="text-gray-300 hover:text-white transition-colors py-2 text-sm">Favoritos</a>
+            </nav>
+        </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main id="main-content" class="min-h-screen bg-gray-900">
+        <!-- Home Section -->
+        <section id="home" class="app-section active">
+            <!-- Hero Banner -->
+            <div class="relative h-96 bg-gradient-to-r from-gray-900 via-gray-800 to-gray-900 flex items-center" style="background-image: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1585747860715-2ba37e788b70?w=1200&h=400&fit=crop'); background-size: cover; background-position: center;">
+                <div class="container mx-auto px-4 text-center">
+                    <h2 class="text-5xl font-bold mb-4">Encontre a Barbearia Perfeita</h2>
+                    <p class="text-xl mb-8 text-gray-300">Conecte-se com as melhores barbearias da sua região</p>
+                    <div class="flex justify-center">
+                        <div class="relative max-w-md w-full">
+                            <input type="text" placeholder="Buscar barbearias..." class="w-full bg-white/10 backdrop-blur-md border border-white/20 rounded-lg px-4 py-3 text-white placeholder-gray-300 focus:outline-none focus:border-yellow-400">
+                            <button class="absolute right-2 top-2 bg-yellow-400 text-black p-2 rounded-md hover:bg-yellow-500 transition-colors">
+                                <i class="fas fa-search"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Featured Barbershops -->
+            <div class="container mx-auto px-4 py-16">
+                <h3 class="text-3xl font-bold text-center mb-12">Barbearias em Destaque</h3>
+                <div class="grid md:grid-cols-3 gap-8" id="featuredBarbershops">
+                    <!-- Barbershops will be loaded here -->
+                </div>
+            </div>
+
+            <!-- Categories -->
+            <div class="bg-gray-800 py-16">
+                <div class="container mx-auto px-4">
+                    <h3 class="text-3xl font-bold text-center mb-12">Categorias de Serviços</h3>
+                    <div class="grid md:grid-cols-4 gap-6">
+                        <div class="text-center p-6 bg-gray-700 rounded-lg card-hover">
+                            <i class="fas fa-cut text-4xl text-yellow-400 mb-4"></i>
+                            <h4 class="text-lg font-semibold mb-2">Cortes Clássicos</h4>
+                            <p class="text-gray-400 text-sm">Cortes tradicionais e atemporais</p>
+                        </div>
+                        <div class="text-center p-6 bg-gray-700 rounded-lg card-hover">
+                            <i class="fas fa-user-tie text-4xl text-yellow-400 mb-4"></i>
+                            <h4 class="text-lg font-semibold mb-2">Barbas & Bigodes</h4>
+                            <p class="text-gray-400 text-sm">Design e cuidados faciais</p>
+                        </div>
+                        <div class="text-center p-6 bg-gray-700 rounded-lg card-hover">
+                            <i class="fas fa-magic text-4xl text-yellow-400 mb-4"></i>
+                            <h4 class="text-lg font-semibold mb-2">Cortes Modernos</h4>
+                            <p class="text-gray-400 text-sm">Tendências e estilos atuais</p>
+                        </div>
+                        <div class="text-center p-6 bg-gray-700 rounded-lg card-hover">
+                            <i class="fas fa-spa text-4xl text-yellow-400 mb-4"></i>
+                            <h4 class="text-lg font-semibold mb-2">Tratamentos</h4>
+                            <p class="text-gray-400 text-sm">Cuidados especiais e relaxamento</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Barbershops Section -->
+        <section id="barbershops" class="app-section hidden">
+            <div class="container mx-auto px-4 py-8">
+                <div class="flex justify-between items-center mb-8">
+                    <h2 class="text-3xl font-bold">Barbearias</h2>
+                    <div class="flex space-x-4">
+                        <select class="bg-gray-800 border border-gray-600 rounded-lg px-3 py-2 text-white">
+                            <option>Ordenar por</option>
+                            <option>Avaliação</option>
+                            <option>Distância</option>
+                            <option>Preço</option>
+                        </select>
+                        <button class="bg-yellow-600 hover:bg-yellow-700 px-4 py-2 rounded-lg transition-colors">
+                            <i class="fas fa-filter mr-2"></i>Filtros
+                        </button>
+                    </div>
+                </div>
+
+                <div class="grid lg:grid-cols-2 gap-6" id="barbershopsList">
+                    <!-- Barbershops will be loaded here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Nearby Barbershops Section -->
+        <section id="nearby" class="app-section hidden">
+            <div class="container mx-auto px-4 py-8">
+                <div class="flex justify-between items-center mb-8">
+                    <h2 class="text-3xl font-bold">Barbearias Por Perto</h2>
+                    <button onclick="requestLocation()" class="bg-yellow-600 hover:bg-yellow-700 px-4 py-2 rounded-lg transition-colors">
+                        <i class="fas fa-location-arrow mr-2"></i>Usar Localização
+                    </button>
+                </div>
+
+                <div class="bg-gray-800 rounded-lg p-4 mb-6">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center">
+                            <i class="fas fa-map-marker-alt text-yellow-400 mr-3"></i>
+                            <span id="currentLocation" class="text-gray-300">São Paulo, SP - Centro</span>
+                        </div>
+                        <span class="text-sm text-gray-400">Raio: 5km</span>
+                    </div>
+                </div>
+
+                <div class="grid lg:grid-cols-2 gap-6" id="nearbyBarbershopsList">
+                    <!-- Nearby barbershops will be loaded here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Barbershop Profile Section -->
+        <section id="barbershop-profile" class="app-section hidden">
+            <div id="barbershopProfileContent">
+                <!-- Profile content will be loaded here -->
+            </div>
+        </section>
+
+        <!-- Appointments Section -->
+        <section id="appointments" class="app-section hidden">
+            <div class="container mx-auto px-4 py-8">
+                <h2 class="text-3xl font-bold mb-8">Meus Agendamentos</h2>
+
+                <div class="grid lg:grid-cols-3 gap-8">
+                    <div class="lg:col-span-2">
+                        <div class="bg-gray-800 rounded-lg p-6">
+                            <h3 class="text-xl font-semibold mb-6">Próximos Agendamentos</h3>
+                            <div id="appointmentsList">
+                                <!-- Appointments will be loaded here -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="bg-gray-800 rounded-lg p-6 mb-6">
+                            <h3 class="text-xl font-semibold mb-4">Estatísticas</h3>
+                            <div class="space-y-4">
+                                <div class="flex justify-between">
+                                    <span class="text-gray-400">Total de cortes:</span>
+                                    <span class="font-semibold">23</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-gray-400">Barbearia favorita:</span>
+                                    <span class="font-semibold">BarberPro</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-gray-400">Economia total:</span>
+                                    <span class="font-semibold text-green-400">R$ 127,50</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-gray-800 rounded-lg p-6">
+                            <h3 class="text-xl font-semibold mb-4">Pontuação de Credibilidade</h3>
+                            <div class="text-center">
+                                <div class="w-20 h-20 bg-green-500 rounded-full flex items-center justify-center mx-auto mb-4">
+                                    <span class="text-2xl font-bold text-white" id="credibilityScore">95</span>
+                                </div>
+                                <p class="text-green-400 font-semibold">Excelente</p>
+                                <p class="text-gray-400 text-sm mt-2">Mantenha sua pontualidade!</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Favorites Section -->
+        <section id="favorites" class="app-section hidden">
+            <div class="container mx-auto px-4 py-8">
+                <h2 class="text-3xl font-bold mb-8">Favoritos</h2>
+
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6" id="favoritesList">
+                    <!-- Favorites will be loaded here -->
+                </div>
+            </div>
+        </section>
+    </main>
+</section>
+</body>
+</html>

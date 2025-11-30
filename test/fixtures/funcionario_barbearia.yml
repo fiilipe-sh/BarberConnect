@@ -1,0 +1,11 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  barbearia: one
+  nome_do_barbeiro: MyString
+  foto_do_barbeiro: MyString
+
+two:
+  barbearia: two
+  nome_do_barbeiro: MyString
+  foto_do_barbeiro: MyString
