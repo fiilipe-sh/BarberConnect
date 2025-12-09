@@ -5,6 +5,7 @@ class PagesController < ApplicationController
 
 
   def index_home
+    @barbearias = InformacaoBarbearia.all
   end
 
   def termos

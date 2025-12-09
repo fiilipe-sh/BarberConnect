@@ -8,8 +8,8 @@
     <script src="/_sdk/data_sdk.js"></script>
     <script src="/_sdk/element_sdk.js"></script>
     <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="/css/cadastro_gerente.css">
-    <script defer src="/js/cadastro_gerente.js"></script>
+    <%= stylesheet_link_tag "cadastro_gerente", "data-turbo-track": "reload" %>
+    <%= javascript_include_tag "cadastro_gerente", type: "module" %>
     <style>@view-transition { navigation: auto; }</style>
 </head>
 <body class="auth-container">

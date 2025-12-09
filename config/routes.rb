@@ -1,7 +1,6 @@
 Rails.application.routes.draw do
   get "up" => "rails/health#show", as: :rails_health_check
 
-
   #Rotas get area de autentiçacao
   get "/login", to: "autenticacao#login"
   get "/reset/password", to: "autenticacao#recuperar_senha"
@@ -22,5 +21,19 @@ Rails.application.routes.draw do
   get "/dashboard/manager", to: "gerente#dashboard_gerente"
   get "/home/manager", to: "gerente#index_gerente"
 
+  #Rota get de Pagamento
+  get "/home/payment", to: "pagamentos#tela_de_pagamento"
 
+
+
+    namespace :api do
+      namespace :v1 do
+        resources :barbearias
+        resources :funcionarios
+        resources :servicos
+        resources :usuarios
+      end
+    end
 end
+
+

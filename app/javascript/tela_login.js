@@ -1,4 +1,5 @@
 
+
 // Global state
 let currentUser = null;
 let barbershops = [];

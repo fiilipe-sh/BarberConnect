@@ -1,23 +1,12 @@
-# Versão do formato do Docker Compose utilizada
-version: "3.9"
-
-services:                 # Aqui começa a lista de serviços (containers) que serão iniciados
-  app:                    # Nome do serviço principal da sua aplicação
-    build: .              # Diz para o Docker construir a imagem usando o Dockerfile desta pasta (.)
-
+services:
+  app:
+    build: .
     ports:
-      - "3000:80"       # Mapeia a porta 3000 do seu computador para a porta 3000 do container
-      # Assim você acessa sua aplicação em http://localhost:3000
-
+      - "3000:3000"
+    environment:
+      RAILS_MASTER_KEY: "9e135dc6c6983cd5deb30ed38337e87e"
     volumes:
       - uploads:/barberconnect/public/uploads
-        # Conecta o volume 'uploads' dentro do container na pasta
-        # /barberconnect/public/uploads
-        #
-        # Isso significa que TUDO que seu app salvar nessa pasta
-        # será guardado no volume, de forma permanente,
-      # mesmo que o container seja apagado, reiniciado ou reconstruído.
 
-volumes:                  # Declaração dos volumes que serão criados e gerenciados pelo Docker
-  uploads:                # Este é o volume que armazena as imagens subidas pelo seu site
-  # Ele funciona como um HD separado e não é apagado com o container.
+volumes:
+  uploads:

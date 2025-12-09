@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2025_11_30_021854) do
+ActiveRecord::Schema[8.1].define(version: 2025_12_01_204030) do
   create_table "cliente_cadastros", force: :cascade do |t|
     t.string "cpf", limit: 11
     t.datetime "created_at", null: false
@@ -30,15 +30,6 @@ ActiveRecord::Schema[8.1].define(version: 2025_11_30_021854) do
     t.string "nome_do_barbeiro"
     t.datetime "updated_at", null: false
     t.index ["barbearia_id"], name: "index_funcionario_barbearia_on_barbearia_id"
-  end
-
-  create_table "funcionario_barbearias", force: :cascade do |t|
-    t.integer "barbearia_id", null: false
-    t.datetime "created_at", null: false
-    t.string "foto_funcionario", null: false
-    t.string "nome_funcionario", null: false
-    t.datetime "updated_at", null: false
-    t.index ["barbearia_id"], name: "index_funcionario_barbearias_on_barbearia_id"
   end
 
   create_table "informacao_barbearia", force: :cascade do |t|
@@ -83,11 +74,6 @@ ActiveRecord::Schema[8.1].define(version: 2025_11_30_021854) do
     t.index ["gmail"], name: "index_proprietario_barbearia_on_gmail", unique: true
   end
 
-  create_table "servico_barbearia", force: :cascade do |t|
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
-  end
-
   create_table "servico_barbearias", force: :cascade do |t|
     t.integer "barbearia_id", null: false
     t.datetime "created_at", null: false
@@ -99,7 +85,6 @@ ActiveRecord::Schema[8.1].define(version: 2025_11_30_021854) do
   end
 
   add_foreign_key "funcionario_barbearia", "barbearia"
-  add_foreign_key "funcionario_barbearias", "informacao_barbearia", column: "barbearia_id"
   add_foreign_key "produto_barbearias", "informacao_barbearia", column: "barbearia_id"
   add_foreign_key "servico_barbearias", "informacao_barbearia", column: "barbearia_id"
 end

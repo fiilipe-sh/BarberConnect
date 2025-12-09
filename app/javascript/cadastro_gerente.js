@@ -116,14 +116,30 @@ function handleProductPhoto(input) {
     }
 }
 
-function nextSection() {
-    if (currentSection < totalSections) {
-        document.getElementById(`section-${currentSection}`).classList.remove('active');
-        currentSection++;
-        document.getElementById(`section-${currentSection}`).classList.add('active');
-        updateStepIndicators();
+function validateSection(sectionNumber) {
+    const section = document.getElementById(`section-${sectionNumber}`);
+    if (!section) return false;
+
+    // Pega apenas inputs e textareas visíveis na seção atual
+    const fields = section.querySelectorAll("input, textarea");
+
+    for (let field of fields) {
+        // Ignora inputs escondidos (como input file escondido)
+        if (field.type === "file") continue;
+
+        // Remove campos opcionalmente vazios (ex: amenities)
+        if (field.id === "amenities") continue;
+
+        // Se estiver vazio, falha
+        if (field.value.trim() === "") {
+            showNotification("Preencha todos os campos obrigatórios", "error");
+            return false;
+        }
     }
+
+    return true;
 }
+
 
 function prevSection() {
     if (currentSection > 1) {
