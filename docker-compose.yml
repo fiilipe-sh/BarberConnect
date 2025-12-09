@@ -4,7 +4,7 @@ services:
     ports:
       - "3000:3000"
     environment:
-      RAILS_MASTER_KEY: "9e135dc6c6983cd5deb30ed38337e87e"
+      RAILS_MASTER_KEY: """"""""""'"
     volumes:
       - uploads:/barberconnect/public/uploads
 
