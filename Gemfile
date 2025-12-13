@@ -66,4 +66,4 @@ group :test do
   gem "selenium-webdriver"
 end
 
-gem "carrierwave", "~> 2.2"
+gem "carrierwave", "~> 3.1"
