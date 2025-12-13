@@ -239,14 +239,6 @@ rails test
 ```
 
 ---
-
-## 👤 Autor
-
-Desenvolvido por **Ruth Constantino**
-GitHub: [@fiilipe-sh](https://github.com/fiilipe-sh)
-
----
-
 ## 📝 Licença
 
 Projeto desenvolvido para fins acadêmicos e educacionais.
