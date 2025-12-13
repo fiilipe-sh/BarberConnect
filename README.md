@@ -1,3 +1,5 @@
+🚧 Em desenvolvimento
+
 # BarberConnect 💈
 
 ## Visão Geral
