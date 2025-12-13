@@ -175,7 +175,7 @@ GEM
       net-smtp
     marcel (1.1.0)
     matrix (0.4.3)
-    mimemagic (0.3.10)
+    mimemagic (0.4.3)
       nokogiri (~> 1)
       rake
     mini_magick (5.3.1)
@@ -403,7 +403,7 @@ DEPENDENCIES
   importmap-rails
   jbuilder
   kamal
-  mimemagic (~> 0.3.10)
+  mimemagic (~> 0.4.3)
   propshaft
   puma (>= 5.0)
   rails (~> 8.1.1)
