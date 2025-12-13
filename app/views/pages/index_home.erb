@@ -1,235 +1,369 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>BarberConnect - Dinâmico</title>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BarberConnect - Plataforma de Barbearias</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <style>
-        .card-hover { transition: all 0.25s ease; }
-        .card-hover:hover { transform: translateY(-6px); box-shadow: 0 18px 30px rgba(0,0,0,0.5); }
-        .rating-stars { color: #fbbf24; }
-        .app-section { display:none; }
-        .app-section.active { display:block; }
-    </style>
+    <link
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+        rel="stylesheet"
+        />
+    <link rel="stylesheet" href="../../assets/stylesheets/principal_style.css" />
+    <link rel="stylesheet" href="../../assets/stylesheets/extensao_carrinho_busca.css">
 </head>
 <body class="bg-gray-900 text-white">
-<div id="notification" class="hidden"></div>
-<section id="app" class="section active">
-    <header class="bg-transparent backdrop-blur-md border-b border-gray-800/50 sticky top-0 z-50">
-        <div class="container mx-auto px-4 py-3 flex items-center justify-between">
-            <div class="flex items-center gap-3">
-                <div class="w-10 h-10 bg-yellow-400 rounded-lg flex items-center justify-center"><i class="fas fa-cut text-black"></i></div>
-                <h1 class="text-xl font-bold">BarberConnect</h1>
+
+<!-- Header -->
+<header
+    class="bg-transparent backdrop-blur-md border-b border-gray-800/50 sticky top-0 z-50"
+>
+    <div class="container mx-auto px-4 py-3">
+        <div class="flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+                <div
+                    class="w-10 h-10 bg-yellow-400 rounded-lg flex items-center justify-center"
+                >
+                    <i class="fas fa-cut text-black text-lg"></i>
+                </div>
+                <h1 class="text-xl font-bold text-white">BarberConnect</h1>
             </div>
-            <nav class="hidden md:flex space-x-6">
-                <button onclick="showAppSection('home')" class="text-gray-300 hover:text-white">Início</button>
-                <button onclick="showAppSection('barbershops')" class="text-gray-300 hover:text-white">Barbearias</button>
-                <button onclick="showAppSection('nearby')" class="text-gray-300 hover:text-white">Por Perto</button>
-                <button onclick="showAppSection('appointments')" class="text-gray-300 hover:text-white">Agendamentos</button>
+
+            <nav id="navigation" class="hidden md:flex space-x-8">
+                <a
+                    href="#"
+                    onclick="showAppSection('home')"
+                    class="nav-link text-gray-300 hover:text-white transition-colors text-sm font-medium"
+                >Início</a
+                >
+                <a
+                    href="#"
+                    onclick="showAppSection('barbershops')"
+                    class="nav-link text-gray-300 hover:text-white transition-colors text-sm font-medium"
+                >Barbearias</a
+                >
+                <a
+                    href="#"
+                    onclick="showAppSection('nearby')"
+                    class="nav-link text-gray-300 hover:text-white transition-colors text-sm font-medium"
+                >Por Perto</a
+                >
+                <a
+                    href="#"
+                    onclick="showAppSection('appointments')"
+                    class="nav-link text-gray-300 hover:text-white transition-colors text-sm font-medium"
+                >Agendamentos</a
+                >
+                <a
+                    href="#"
+                    onclick="showAppSection('favorites')"
+                    class="nav-link text-gray-300 hover:text-white transition-colors text-sm font-medium"
+                >Favoritos</a
+                >
+            </nav>
+
+            <div class="flex items-center space-x-4">
+                <div id="userInfo" class="flex items-center space-x-3">
+                    <img
+                        id="userAvatar"
+                        src=""
+                        alt="Avatar do usuário"
+                        class="w-8 h-8 rounded-full"
+                        />
+                    <span id="userName" class="text-sm"></span>
+                    <button
+                        onclick="logout()"
+                        class="text-red-400 hover:text-red-300"
+                    >
+                        <i class="fas fa-sign-out-alt"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Mobile menu button -->
+            <button class="md:hidden text-white" onclick="toggleMobileMenu()">
+                <i class="fas fa-bars text-xl"></i>
+            </button>
+        </div>
+
+        <!-- Mobile menu -->
+        <div
+            id="mobileMenu"
+            class="hidden md:hidden mt-4 pb-4 border-t border-gray-800/50 pt-4"
+        >
+            <nav class="flex flex-col space-y-3">
+                <a
+                    href="#"
+                    onclick="showAppSection('home')"
+                    class="text-gray-300 hover:text-white transition-colors py-2 text-sm"
+                >Início</a
+                >
+                <a
+                    href="#"
+                    onclick="showAppSection('barbershops')"
+                    class="text-gray-300 hover:text-white transition-colors py-2 text-sm"
+                >Barbearias</a
+                >
+                <a
+                    href="#"
+                    onclick="showAppSection('nearby')"
+                    class="text-gray-300 hover:text-white transition-colors py-2 text-sm"
+                >Por Perto</a
+                >
+                <a
+                    href="#"
+                    onclick="showAppSection('appointments')"
+                    class="text-gray-300 hover:text-white transition-colors py-2 text-sm"
+                >Agendamentos</a
+                >
+                <a
+                    href="#"
+                    onclick="showAppSection('favorites')"
+                    class="text-gray-300 hover:text-white transition-colors py-2 text-sm"
+                >Favoritos</a
+                >
             </nav>
         </div>
-    </header>
+    </div>
+</header>
 
-    <!-- HOME -->
-    <main class="min-h-screen">
-        <section id="home" class="app-section active">
-            <div class="relative h-96 flex items-center overflow-hidden" style="background:
-                linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)),
-                    url('https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=1200') center/cover;">
-                <div class="container mx-auto px-4 text-center relative z-10">
-                    <h2 class="text-4xl md:text-5xl font-bold mb-4">Encontre a Barbearia Perfeita</h2>
-                    <p class="text-lg md:text-xl mb-8 text-gray-300">Conecte-se com as melhores barbearias da sua região</p>
+<!-- Main Content -->
+<main id="main-content" class="min-h-screen">
+    <!-- Home Section -->
+    <section id="home" class="app-section active">
+        <!-- Hero Banner -->
+        <div
+            class="relative h-96 bg-gradient-to-r from-gray-900 via-gray-800 to-gray-900 flex items-center"
+            style="
+            background-image: linear-gradient(
+                rgba(0, 0, 0, 0.7),
+                    rgba(0, 0, 0, 0.7)
+                ),
+                url('https://images.unsplash.com/photo-1585747860715-2ba37e788b70?w=1200&h=400&fit=crop');
+                background-size: cover;
+                background-position: center;
+            "
+        >
+            <div class="container mx-auto px-4 text-center">
+                <h2 class="text-5xl font-bold mb-4">
+                    Encontre a Barbearia Perfeita
+                </h2>
+                <p class="text-xl mb-8 text-gray-300">
+                    Conecte-se com as melhores barbearias da sua região
+                </p>
+                <div class="flex justify-center">
+                    <div class="relative max-w-md w-full">
+                        <input
+                            id="searchInput"
+                            type="text"
+                            placeholder="Buscar barbearias ..."
+                            class="w-full bg-white/10 backdrop-blur-md border border-white/20
+                                     rounded-lg px-4 py-3 text-white placeholder-gray-300 focus:outline-none
+                                    focus:border-yellow-400"
+                            />
+                        <button
+                            class="absolute right-2 top-2 bg-yellow-400 text-black p-2 rounded-md hover:bg-yellow-500 transition-colors"
+                        >
+                            <i class="fas fa-search"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
 
-                    <div class="flex justify-center">
-                        <div class="relative max-w-md w-full">
-                            <input id="globalSearch" type="text" placeholder="Buscar barbearias..." class="w-full bg-white/10 border border-white/20 rounded-lg px-4 py-3 text-white placeholder-gray-400 outline-none">
-                            <button class="absolute right-2 top-2 bg-yellow-400 text-black px-4 py-2 rounded-md hover:bg-yellow-500 transition-colors"><i class="fas fa-search"></i></button>
+        <!-- Featured Barbershops -->
+        <div class="container mx-auto px-4 py-16">
+            <h3 class="text-3xl font-bold text-center mb-12">
+                Barbearias em Destaque
+            </h3>
+            <div class="grid md:grid-cols-3 gap-8" id="featuredBarbershops">
+                <!-- Barbershops will be loaded here -->
+            </div>
+        </div>
+
+        <!-- Categories -->
+        <div class="bg-gray-800 py-16">
+            <div class="container mx-auto px-4">
+                <h3 class="text-3xl font-bold text-center mb-12">
+                    Categorias de Serviços
+                </h3>
+                <div class="grid md:grid-cols-4 gap-6">
+                    <div class="text-center p-6 bg-gray-700 rounded-lg card-hover">
+                        <i class="fas fa-cut text-4xl text-yellow-400 mb-4"></i>
+                        <h4 class="text-lg font-semibold mb-2">Cortes Clássicos</h4>
+                        <p class="text-gray-400 text-sm">
+                            Cortes tradicionais e atemporais
+                        </p>
+                    </div>
+                    <div class="text-center p-6 bg-gray-700 rounded-lg card-hover">
+                        <i class="fas fa-user-tie text-4xl text-yellow-400 mb-4"></i>
+                        <h4 class="text-lg font-semibold mb-2">Barbas & Bigodes</h4>
+                        <p class="text-gray-400 text-sm">Design e cuidados faciais</p>
+                    </div>
+                    <div class="text-center p-6 bg-gray-700 rounded-lg card-hover">
+                        <i class="fas fa-magic text-4xl text-yellow-400 mb-4"></i>
+                        <h4 class="text-lg font-semibold mb-2">Cortes Modernos</h4>
+                        <p class="text-gray-400 text-sm">
+                            Tendências e estilos atuais
+                        </p>
+                    </div>
+                    <div class="text-center p-6 bg-gray-700 rounded-lg card-hover">
+                        <i class="fas fa-spa text-4xl text-yellow-400 mb-4"></i>
+                        <h4 class="text-lg font-semibold mb-2">Tratamentos</h4>
+                        <p class="text-gray-400 text-sm">
+                            Cuidados especiais e relaxamento
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Barbershops Section -->
+    <section id="barbershops" class="app-section hidden">
+        <div class="container mx-auto px-4 py-8">
+            <div class="flex justify-between items-center mb-8">
+                <h2 class="text-3xl font-bold">Barbearias</h2>
+                <div class="flex space-x-4">
+                    <select
+                        class="bg-gray-800 border border-gray-600 rounded-lg px-3 py-2 text-white"
+                    >
+                        <option>Ordenar por</option>
+                        <option>Avaliação</option>
+                        <option>Distância</option>
+                        <option>Preço</option>
+                    </select>
+                    <button
+                        class="bg-yellow-600 hover:bg-yellow-700 px-4 py-2 rounded-lg transition-colors"
+                    >
+                        <i class="fas fa-filter mr-2"></i>Filtros
+                    </button>
+                </div>
+            </div>
+
+            <div class="grid lg:grid-cols-2 gap-6" id="barbershopsList">
+                <!-- Barbershops will be loaded here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Nearby Barbershops Section -->
+    <section id="nearby" class="app-section hidden">
+        <div class="container mx-auto px-4 py-8">
+            <div class="flex justify-between items-center mb-8">
+                <h2 class="text-3xl font-bold">Barbearias Por Perto</h2>
+                <button
+                    onclick="requestLocation()"
+                    class="bg-yellow-600 hover:bg-yellow-700 px-4 py-2 rounded-lg transition-colors"
+                >
+                    <i class="fas fa-location-arrow mr-2"></i>Usar Localização
+                </button>
+            </div>
+
+            <div class="bg-gray-800 rounded-lg p-4 mb-6">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center">
+                        <i class="fas fa-map-marker-alt text-yellow-400 mr-3"></i>
+                        <span id="currentLocation" class="text-gray-300"
+                        >São Paulo, SP - Centro</span
+                        >
+                    </div>
+                    <span class="text-sm text-gray-400">Raio: 5km</span>
+                </div>
+            </div>
+
+            <div class="grid lg:grid-cols-2 gap-6" id="nearbyBarbershopsList">
+                <!-- Nearby barbershops will be loaded here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Barbershop Profile Section -->
+    <section id="barbershop-profile" class="app-section hidden">
+        <div id="barbershopProfileContent">
+            <!-- Profile content will be loaded here -->
+        </div>
+    </section>
+
+    <!-- Appointments Section -->
+    <section id="appointments" class="app-section hidden">
+        <div class="container mx-auto px-4 py-8">
+            <h2 class="text-3xl font-bold mb-8">Meus Agendamentos</h2>
+
+            <div class="grid lg:grid-cols-3 gap-8">
+                <div class="lg:col-span-2">
+                    <div class="bg-gray-800 rounded-lg p-6">
+                        <h3 class="text-xl font-semibold mb-6">
+                            Próximos Agendamentos
+                        </h3>
+                        <div id="appointmentsList">
+                            <!-- Appointments will be loaded here -->
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <div class="bg-gray-800 rounded-lg p-6 mb-6">
+                        <h3 class="text-xl font-semibold mb-4">Estatísticas</h3>
+                        <div class="space-y-4">
+                            <div class="flex justify-between">
+                                <span class="text-gray-400">Total de cortes:</span>
+                                <span class="font-semibold">23</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-400">Barbearia favorita:</span>
+                                <span class="font-semibold">BarberPro</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-400">Economia total:</span>
+                                <span class="font-semibold text-green-400"
+                                >R$ 127,50</span
+                                >
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-gray-800 rounded-lg p-6">
+                        <h3 class="text-xl font-semibold mb-4">
+                            Pontuação de Credibilidade
+                        </h3>
+                        <div class="text-center">
+                            <div
+                                class="w-20 h-20 bg-green-500 rounded-full flex items-center justify-center mx-auto mb-4"
+                            >
+                      <span
+                          class="text-2xl font-bold text-white"
+                          id="credibilityScore"
+                      >95</span
+                      >
+                            </div>
+                            <p class="text-green-400 font-semibold">Excelente</p>
+                            <p class="text-gray-400 text-sm mt-2">
+                                Mantenha sua pontualidade!
+                            </p>
                         </div>
                     </div>
                 </div>
             </div>
+        </div>
+    </section>
 
-            <!-- Featured (Home) - dynamic loop -->
-            <div class="container mx-auto px-4 py-12">
-                <h3 class="text-3xl font-bold text-center mb-8">Barbearias em Destaque</h3>
+    <!-- Favorites Section -->
+    <section id="favorites" class="app-section hidden">
+        <div class="container mx-auto px-4 py-8">
+            <h2 class="text-3xl font-bold mb-8">Favoritos</h2>
 
-                <div id="featured-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                    <% @barbearias.each do |b| %>
-                        <% next unless b.destaque %>
-                        <div class="card-hover bg-gray-800 border border-gray-700 rounded-2xl overflow-hidden barbearia-card" data-nome="<%= b.nome_da_barbearia.to_s.downcase %>">
-                            <div class="h-48 flex items-center justify-center bg-gradient-to-br from-gray-700 to-gray-900">
-                                <% if b.foto.present? %>
-                                    <img src="<%= b.foto %>" alt="<%= b.nome_da_barbearia %>" class="w-full h-full object-cover">
-                                <% else %>
-                                    <i class="fas fa-store text-6xl text-gray-600"></i>
-                                <% end %>
-                            </div>
-                            <div class="p-6">
-                                <div class="flex items-start justify-between mb-2">
-                                    <h4 class="text-xl font-bold"><%= b.nome_da_barbearia %></h4>
-                                    <button onclick="toggleFavorite(<%= b.id %>, this)" class="text-yellow-400"><i class="far fa-heart"></i></button>
-                                </div>
-                                <% if b.avaliacao.present? %>
-                                    <div class="flex items-center gap-2 mb-3">
-                                        <span class="rating-stars"><%= '★' * b.avaliacao.to_i %></span>
-                                        <span class="text-sm text-gray-400">(<%= b.avaliacao %>)</span>
-                                    </div>
-                                <% end %>
-                                <p class="text-gray-400 text-sm mb-4"><i class="fas fa-map-marker-alt mr-2 text-yellow-400"></i><%= b.endereco %></p>
-                                <button onclick="viewBarbershop(<%= b.id %>)" class="w-full bg-yellow-400 text-black py-3 rounded-lg font-semibold hover:bg-yellow-500">Ver Detalhes</button>
-                            </div>
-                        </div>
-                    <% end %>
-                </div>
+            <div
+                class="grid md:grid-cols-2 lg:grid-cols-3 gap-6"
+                id="favoritesList"
+            >
+                <!-- Favorites will be loaded here -->
             </div>
-        </section>
-
-        <!-- BARBERSHOPS (All) -->
-        <section id="barbershops" class="app-section">
-            <div class="container mx-auto px-4 py-12">
-                <div class="flex items-center justify-between mb-8">
-                    <div>
-                        <h2 class="text-3xl font-bold">Barbearias</h2>
-                        <p class="text-gray-400">Todas as barbearias cadastradas</p>
-                    </div>
-                </div>
-
-                <div id="barbershops-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                    <% @barbearias.each do |b| %>
-                        <div class="card-hover bg-gray-800 border border-gray-700 rounded-2xl overflow-hidden barbearia-card" data-nome="<%= b.nome_da_barbearia.to_s.downcase %>">
-                            <div class="h-48 flex items-center justify-center bg-gradient-to-br from-gray-700 to-gray-900">
-                                <% if b.foto.present? %>
-                                    <img src="<%= b.foto %>" alt="<%= b.nome_da_barbearia %>" class="w-full h-full object-cover">
-                                <% else %>
-                                    <i class="fas fa-store text-6xl text-gray-600"></i>
-                                <% end %>
-                            </div>
-                            <div class="p-6">
-                                <div class="flex items-start justify-between mb-2">
-                                    <h4 class="text-xl font-bold"><%= b.nome_da_barbearia %></h4>
-                                    <button onclick="toggleFavorite(<%= b.id %>, this)" class="text-yellow-400"><i class="far fa-heart"></i></button>
-                                </div>
-                                <% if b.avaliacao.present? %>
-                                    <div class="flex items-center gap-2 mb-3">
-                                        <span class="rating-stars"><%= '★' * b.avaliacao.to_i %></span>
-                                        <span class="text-sm text-gray-400">(<%= b.avaliacao %>)</span>
-                                    </div>
-                                <% end %>
-                                <p class="text-gray-400 text-sm mb-4"><i class="fas fa-map-marker-alt mr-2 text-yellow-400"></i><%= b.endereco %></p>
-                                <div class="flex gap-3">
-                                    <button onclick="viewBarbershop(<%= b.id %>)" class="flex-1 bg-yellow-400 text-black py-3 rounded-lg font-semibold hover:bg-yellow-500">Ver Detalhes</button>
-                                    <button onclick="openBookingModal()" class="flex-1 bg-gray-700 text-yellow-400 py-3 rounded-lg font-semibold hover:bg-gray-600">Agendar</button>
-                                </div>
-                            </div>
-                        </div>
-                    <% end %>
-                </div>
-            </div>
-        </section>
-
-        <!-- NEARBY -->
-        <section id="nearby" class="app-section">
-            <div class="container mx-auto px-4 py-12">
-                <div class="mb-6">
-                    <h2 class="text-3xl font-bold">Barbearias Por Perto</h2>
-                    <p class="text-gray-400">Encontre as melhores opções próximas a você</p>
-                </div>
-
-                <div class="bg-gray-800 border border-gray-700 rounded-xl p-6 mb-8">
-                    <div class="flex items-center gap-4">
-                        <div class="w-12 h-12 bg-yellow-400/20 rounded-full flex items-center justify-center"><i class="fas fa-map-marker-alt text-yellow-400"></i></div>
-                        <div class="flex-1">
-                            <p class="font-semibold mb-1">Sua localização atual</p>
-                            <p class="text-gray-400 text-sm">Avenida Paulista, 1000 - Bela Vista, São Paulo - SP</p>
-                        </div>
-                        <button class="px-4 py-2 bg-gray-700 text-yellow-400 rounded-lg">Atualizar</button>
-                    </div>
-                </div>
-
-                <div id="nearby-list" class="space-y-4">
-                    <% @barbearias.each do |b| %>
-                        <div class="bg-gray-800 border border-gray-700 rounded-xl p-6 hover:border-yellow-400 transition-colors barbearia-card" data-nome="<%= b.nome_da_barbearia.to_s.downcase %>">
-                            <div class="flex flex-col md:flex-row items-start gap-4">
-                                <div class="w-24 h-24 bg-gradient-to-br from-gray-700 to-gray-900 rounded-lg flex items-center justify-center flex-shrink-0">
-                                    <% if b.foto.present? %>
-                                        <img src="<%= b.foto %>" alt="<%= b.nome_da_barbearia %>" class="w-full h-full object-cover rounded-lg">
-                                    <% else %>
-                                        <i class="fas fa-store text-3xl text-gray-600"></i>
-                                    <% end %>
-                                </div>
-                                <div class="flex-1">
-                                    <div class="flex items-start justify-between mb-2">
-                                        <div>
-                                            <h3 class="text-xl font-bold mb-1"><%= b.nome_da_barbearia %></h3>
-                                            <% if b.avaliacao.present? %>
-                                                <div class="flex items-center gap-2 mb-2"><span class="rating-stars text-sm"><%= '★' * b.avaliacao.to_i %></span> <span class="text-sm text-gray-400">(<%= b.avaliacao %>)</span></div>
-                                            <% end %>
-                                        </div>
-                                        <span class="px-3 py-1 bg-green-500/20 text-green-400 rounded-full text-xs font-semibold w-fit"><%= b.distancia.present? ? b.distancia : '-' %></span>
-                                    </div>
-                                    <p class="text-gray-400 text-sm mb-3"><i class="fas fa-map-marker-alt mr-2 text-yellow-400"></i> <%= b.endereco %></p>
-                                    <div>
-                                        <button onclick="viewBarbershop(<%= b.id %>)" class="px-6 py-2 bg-yellow-400 text-black rounded-lg font-semibold hover:bg-yellow-500 transition-colors">Ver Detalhes</button>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    <% end %>
-                </div>
-            </div>
-        </section>
-
-    </main>
+        </div>
+    </section>
+</main>
 </section>
-
-<script>
-    // UI helpers
-    function showAppSection(name){
-        document.querySelectorAll('.app-section').forEach(s=>s.classList.remove('active'));
-        const el = document.getElementById(name);
-        if(el) el.classList.add('active');
-        window.scrollTo({top:0, behavior:'smooth'});
-    }
-
-    function toggleFavorite(id, btn){
-        const icon = btn.querySelector('i');
-        if(!icon) return;
-        icon.classList.toggle('far');
-        icon.classList.toggle('fas');
-        showNotification(icon.classList.contains('fas') ? 'Adicionado aos favoritos' : 'Removido dos favoritos');
-    }
-
-    function viewBarbershop(id){
-        // open profile - your controller / routing can handle full data
-        showNotification('Abrindo perfil da barbearia #' + id);
-        setTimeout(()=>{ showAppSection('barbershops'); }, 300);
-    }
-
-    function openBookingModal(){ showNotification('Abrir modal de agendamento (implementar)'); }
-
-    function showNotification(msg){
-        const n = document.getElementById('notification');
-        n.textContent = msg;
-        n.classList.remove('hidden');
-        n.classList.add('show');
-        setTimeout(()=>{ n.classList.add('hidden'); n.classList.remove('show'); }, 2500);
-    }
-
-    // Search (global) - filters all sections' cards by data-nome
-    document.addEventListener('DOMContentLoaded', function(){
-        const input = document.getElementById('globalSearch');
-        if(!input) return;
-        input.addEventListener('input', function(){
-            const q = this.value.trim().toLowerCase();
-            document.querySelectorAll('.barbearia-card').forEach(card=>{
-                const nome = (card.getAttribute('data-nome')||'').toLowerCase();
-                card.style.display = nome.includes(q) ? '' : 'none';
-            });
-        });
-    });
-</script>
-
 </body>
+<script src="../../javascript/principal_script.js"></script>
+<script src="../../javascript/extensao_carrinho_busca.js"></script>
 </html>

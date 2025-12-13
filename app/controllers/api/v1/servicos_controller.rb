@@ -1,7 +1,7 @@
 class Api::V1::ServicosController < ApplicationController
   skip_before_action :verify_authenticity_token
 
-  #protect_from_forgery with: :null_session
+    # protect_from_forgery with: :null_session
     def index
       @servicos = ServicoBarbearia.all
       render json: @servicos
@@ -21,7 +21,6 @@ class Api::V1::ServicosController < ApplicationController
       else
         render json: @servicos.errors, status: :unprocessable_entity
       end
-
     end
 
     def update
@@ -32,8 +31,6 @@ class Api::V1::ServicosController < ApplicationController
       else
         render json: @servicos.errors, status: :unprocessable_entity
       end
-
-
     end
 
     def destroy
@@ -56,4 +53,3 @@ class Api::V1::ServicosController < ApplicationController
       )
     end
 end
-

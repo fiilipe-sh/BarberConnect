@@ -1,28 +1,41 @@
-<% @title = "Cadastrar Barbearia - BarberConnect" %>
+<!DOCTYPE html>
+<html>
 <head>
     <meta charset="UTF-8">
+    <% @title = "Cadastrar Barbearia - BarberConnect" %>
     <title><%= @title %></title>
 
-    <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
 
-    <!-- Font Awesome -->
-    <link
-        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
-        rel="stylesheet"
-    >
+    <style>
+        body { box-sizing: border-box; }
+
+        .input-group input:not(:placeholder-shown) ~ label,
+        .input-group input:focus ~ label {
+            top: -0.5rem;
+            left: 0.75rem;
+            font-size: 0.75rem;
+            color: #FBBF24;
+            background-color: #1F2937;
+            padding: 0 0.25rem;
+        }
+    </style>
 </head>
+
+<body class="bg-gray-900">
 
 <!-- BOTÃO VOLTAR -->
 <a href="/register"
    class="fixed top-4 left-4 bg-yellow-400 text-black px-4 py-2 rounded-lg shadow-lg font-semibold
           hover:bg-yellow-300 transition flex items-center gap-2 z-50">
-    <i class="fas fa-arrow-left"></i>
-    Voltar
+    <i class="fas fa-arrow-left"></i> Voltar
 </a>
 
-<div class="flex items-center justify-center min-h-screen p-4 bg-gray-900">
+<div class="flex items-center justify-center min-h-screen p-4">
     <div class="w-full max-w-md">
+
+        <!-- LOGO -->
         <div class="text-center mb-8">
             <div class="w-16 h-16 bg-yellow-400 rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-lg">
                 <i class="fas fa-cut text-black text-2xl"></i>
@@ -32,96 +45,176 @@
         </div>
 
         <div class="auth-card rounded-2xl p-8 bg-gray-800 shadow-md">
+
             <h2 class="text-2xl font-bold mb-6 text-center text-white">Criar conta</h2>
 
-            <form action="/login" method="POST" class="space-y-6">
+            <form action="/register/manager" method="POST" class="space-y-6">
+
                 <!-- CNPJ -->
                 <div class="input-group relative">
-                    <input type="text" name="cnpj" placeholder=" " required
-                           class="w-full bg-transparent border-2 border-gray-600 rounded-lg px-3 py-3 text-white focus:border-yellow-400 peer">
-                    <label class="absolute left-3 top-3 text-gray-400 text-sm transition-all
-                        peer-placeholder-shown:top-3 peer-placeholder-shown:text-gray-400 peer-placeholder-shown:text-sm
-                        peer-focus:top-0 peer-focus:text-yellow-400 peer-focus:text-xs">CNPJ</label>
+                    <input type="text" name="cnpj" placeholder=" " maxlength="18" required
+                           class="w-full bg-transparent border-2 border-gray-600 rounded-lg px-3 py-3 text-white
+                                  focus:border-yellow-400 focus:outline-none peer">
+                    <label class="absolute left-3 top-3 text-gray-400 text-sm transition-all">CNPJ</label>
                 </div>
 
-                <!-- CPF do gerente -->
+                <!-- CPF GERENTE -->
                 <div class="input-group relative">
-                    <input type="text" name="cpf_manager" placeholder=" " required
-                           class="w-full bg-transparent border-2 border-gray-600 rounded-lg px-3 py-3 text-white focus:border-yellow-400 peer">
-                    <label class="absolute left-3 top-3 text-gray-400 text-sm transition-all
-                        peer-placeholder-shown:top-3 peer-placeholder-shown:text-gray-400 peer-placeholder-shown:text-sm
-                        peer-focus:top-0 peer-focus:text-yellow-400 peer-focus:text-xs">CPF do gerente</label>
+                    <input type="text" name="cpf_manager" placeholder=" " maxlength="14" required
+                           class="w-full bg-transparent border-2 border-gray-600 rounded-lg px-3 py-3 text-white
+                                  focus:border-yellow-400 focus:outline-none peer">
+                    <label class="absolute left-3 top-3 text-gray-400 text-sm transition-all">CPF do gerente</label>
                 </div>
 
-                <!-- Nome completo -->
+                <!-- NOME GERENTE -->
                 <div class="input-group relative">
-                    <input type="text" name="name" placeholder=" " required
-                           class="w-full bg-transparent border-2 border-gray-600 rounded-lg px-3 py-3 text-white focus:border-yellow-400 peer">
-                    <label class="absolute left-3 top-3 text-gray-400 text-sm transition-all
-                        peer-placeholder-shown:top-3 peer-placeholder-shown:text-gray-400 peer-placeholder-shown:text-sm
-                        peer-focus:top-0 peer-focus:text-yellow-400 peer-focus:text-xs">Nome completo</label>
+                    <input type="text" name="name" placeholder=" " maxlength="80" required
+                           class="w-full bg-transparent border-2 border-gray-600 rounded-lg px-3 py-3 text-white
+                                  focus:border-yellow-400 focus:outline-none peer">
+                    <label class="absolute left-3 top-3 text-gray-400 text-sm transition-all">Nome completo</label>
                 </div>
 
-                <!-- E-mail -->
+                <!-- EMAIL -->
                 <div class="input-group relative">
-                    <input type="email" name="email" placeholder=" " required
-                           class="w-full bg-transparent border-2 border-gray-600 rounded-lg px-3 py-3 text-white focus:border-yellow-400 peer">
-                    <label class="absolute left-3 top-3 text-gray-400 text-sm transition-all
-                        peer-placeholder-shown:top-3 peer-placeholder-shown:text-gray-400 peer-placeholder-shown:text-sm
-                        peer-focus:top-0 peer-focus:text-yellow-400 peer-focus:text-xs">E-mail</label>
+                    <input type="email" name="email" placeholder=" " maxlength="120" required
+                           class="w-full bg-transparent border-2 border-gray-600 rounded-lg px-3 py-3 text-white
+                                  focus:border-yellow-400 focus:outline-none peer">
+                    <label class="absolute left-3 top-3 text-gray-400 text-sm transition-all">E-mail</label>
                 </div>
 
-                <!-- Telefone -->
+                <!-- TELEFONE -->
                 <div class="input-group relative">
-                    <input type="tel" name="phone" placeholder=" " required
-                           class="w-full bg-transparent border-2 border-gray-600 rounded-lg px-3 py-3 text-white focus:border-yellow-400 peer">
-                    <label class="absolute left-3 top-3 text-gray-400 text-sm transition-all
-                        peer-placeholder-shown:top-3 peer-placeholder-shown:text-gray-400 peer-placeholder-shown:text-sm
-                        peer-focus:top-0 peer-focus:text-yellow-400 peer-focus:text-xs">Telefone</label>
+                    <input type="tel" name="phone" placeholder=" " maxlength="15" required
+                           class="w-full bg-transparent border-2 border-gray-600 rounded-lg px-3 py-3 text-white
+                                  focus:border-yellow-400 focus:outline-none peer">
+                    <label class="absolute left-3 top-3 text-gray-400 text-sm transition-all">Telefone</label>
                 </div>
 
-                <!-- Senha -->
+                <!-- SENHA -->
                 <div class="input-group relative">
-                    <input type="password" name="password" placeholder=" " required
-                           class="w-full bg-transparent border-2 border-gray-600 rounded-lg px-3 py-3 text-white focus:border-yellow-400 peer">
-                    <label class="absolute left-3 top-3 text-gray-400 text-sm transition-all
-                        peer-placeholder-shown:top-3 peer-placeholder-shown:text-gray-400 peer-placeholder-shown:text-sm
-                        peer-focus:top-0 peer-focus:text-yellow-400 peer-focus:text-xs">Senha</label>
+                    <input type="password" name="password" id="password" placeholder=" " maxlength="64" required
+                           class="w-full bg-transparent border-2 border-gray-600 rounded-lg px-3 py-3 text-white
+                                  focus:border-yellow-400 focus:outline-none peer pr-12">
+
+                    <label class="absolute left-3 top-3 text-gray-400 text-sm transition-all">Senha</label>
+
+                    <!-- OLHO -->
+                    <button type="button" id="togglePassword"
+                            class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-yellow-400">
+                        <i class="fa-solid fa-eye"></i>
+                    </button>
                 </div>
 
-                <!-- Confirmar senha -->
-                <div class="input-group relative">
-                    <input type="password" name="confirm_password" placeholder=" " required
-                           class="w-full bg-transparent border-2 border-gray-600 rounded-lg px-3 py-3 text-white focus:border-yellow-400 peer">
-                    <label class="absolute left-3 top-3 text-gray-400 text-sm transition-all
-                        peer-placeholder-shown:top-3 peer-placeholder-shown:text-gray-400 peer-placeholder-shown:text-sm
-                        peer-focus:top-0 peer-focus:text-yellow-400 peer-focus:text-xs">Confirmar senha</label>
+                <!-- FORÇA DE SENHA -->
+                <div id="strengthBox" class="bg-gray-700/50 p-4 rounded-xl border border-gray-600 hidden mt-2">
+
+                    <p class="text-gray-300 text-sm mb-3 font-semibold flex items-center gap-2">
+                        <i class="fas fa-shield-alt text-yellow-400"></i>
+                        Requisitos da senha
+                    </p>
+
+                    <div class="h-2 w-full bg-gray-600 rounded-full overflow-hidden mb-4">
+                        <div id="strengthBar" class="h-full bg-red-500 transition-all"></div>
+                    </div>
+
+                    <ul class="text-sm space-y-1">
+                        <li id="req_len" data-text="Mínimo 8 caracteres" class="text-red-400 flex gap-2 items-center">
+                            <i class="fas fa-times"></i> Mínimo 8 caracteres
+                        </li>
+                        <li id="req_upper" data-text="Uma letra maiúscula (A-Z)" class="text-red-400 flex gap-2 items-center">
+                            <i class="fas fa-times"></i> Uma letra maiúscula (A-Z)
+                        </li>
+                        <li id="req_lower" data-text="Uma letra minúscula (a-z)" class="text-red-400 flex gap-2 items-center">
+                            <i class="fas fa-times"></i> Uma letra minúscula (a-z)
+                        </li>
+                        <li id="req_num" data-text="Um número (0-9)" class="text-red-400 flex gap-2 items-center">
+                            <i class="fas fa-times"></i> Um número (0-9)
+                        </li>
+                        <li id="req_sym" data-text="Um símbolo (@ # $ % ! & *)" class="text-red-400 flex gap-2 items-center">
+                            <i class="fas fa-times"></i> Um símbolo (@ # $ % ! & *)
+                        </li>
+                    </ul>
                 </div>
 
-                <!-- Termos -->
-                <div class="flex items-start">
-                    <input type="checkbox" name="terms" required
-                           class="w-4 h-4 text-yellow-400 bg-transparent border-gray-600 rounded focus:ring-yellow-400 mt-1">
-                    <label class="ml-2 text-sm text-gray-400">
-                        Concordo com os
-                        <a href="/terms" class="text-yellow-400 hover:text-yellow-300">Termos de Uso</a>
-                        e
-                        <a href="/terms" class="text-yellow-400 hover:text-yellow-300">Política de Privacidade</a>
-                    </label>
-                </div>
-
-                <!-- Botão -->
-                <button onclick="window.location.href='/register/manager'"
-                        class="w-full bg-gradient-to-r from-yellow-400 to-yellow-300 text-black py-3 rounded-lg font-semibold hover:opacity-90 transition-opacity">
+                <!-- BOTÃO -->
+                <button type="submit"
+                        class="w-full bg-yellow-400 text-black font-semibold py-3 rounded-lg hover:bg-yellow-300
+                         transition shadow-lg">
                     Criar conta
                 </button>
 
+                <p class="text-gray-400 text-center mt-4">
+                    Já tem conta?
+                    <a href="/login" class="text-yellow-400 hover:underline">Entrar</a>
+                </p>
+
             </form>
 
-            <p class="text-gray-400 text-center mt-6">
-                Já tem conta?
-                <a href="/" class="text-yellow-400 hover:text-yellow-300 font-medium">Entrar</a>
-            </p>
         </div>
+
     </div>
 </div>
+
+<script>
+    const pwd = document.getElementById("password");
+    const box = document.getElementById("strengthBox");
+    const bar = document.getElementById("strengthBar");
+
+    const reqs = {
+        len: document.getElementById("req_len"),
+        upper: document.getElementById("req_upper"),
+        lower: document.getElementById("req_lower"),
+        num: document.getElementById("req_num"),
+        sym: document.getElementById("req_sym")
+    };
+
+    function renderReq(element, ok) {
+        element.classList.toggle("text-green-400", ok);
+        element.classList.toggle("text-red-400", !ok);
+
+        element.innerHTML = `
+            <i class="fas ${ok ? "fa-check" : "fa-times"}"></i>
+            ${element.dataset.text}
+        `;
+    }
+
+    pwd.addEventListener("input", () => {
+        const v = pwd.value;
+
+        box.classList.remove("hidden");
+
+        const r = {
+            len: v.length >= 8,
+            upper: /[A-Z]/.test(v),
+            lower: /[a-z]/.test(v),
+            num: /\d/.test(v),
+            sym: /[\W_]/.test(v)
+        };
+
+        renderReq(reqs.len, r.len);
+        renderReq(reqs.upper, r.upper);
+        renderReq(reqs.lower, r.lower);
+        renderReq(reqs.num, r.num);
+        renderReq(reqs.sym, r.sym);
+
+        const score = Object.values(r).filter(Boolean).length;
+        const colors = ["red", "orange", "yellow", "yellow", "green"];
+
+        bar.style.width = (score * 20) + "%";
+        bar.className = `h-full transition-all bg-${colors[score - 1]}-500`;
+    });
+
+    // OLHO
+    const togglePassword = document.getElementById("togglePassword");
+    togglePassword.addEventListener("click", () => {
+        const type = pwd.type === "password" ? "text" : "password";
+        pwd.type = type;
+
+        togglePassword.innerHTML = type === "password"
+            ? '<i class="fa-solid fa-eye"></i>'
+            : '<i class="fa-solid fa-eye-slash"></i>';
+    });
+</script>
+
+</body>
+</html>

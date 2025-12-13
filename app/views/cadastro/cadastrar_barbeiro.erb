@@ -3,26 +3,37 @@
     <meta charset="UTF-8">
     <title><%= @title %></title>
 
-    <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
 
-    <!-- Font Awesome -->
-    <link
-        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
-        rel="stylesheet"
-    >
+    <style>
+        body { box-sizing: border-box; }
+
+        /* Labels flutuantes */
+        .input-group input:not(:placeholder-shown) ~ label,
+        .input-group input:focus ~ label,
+        .input-group textarea:not(:placeholder-shown) ~ label,
+        .input-group textarea:focus ~ label {
+            top: -0.5rem;
+            left: 0.75rem;
+            font-size: 0.75rem;
+            color: #FBBF24;
+            background-color: #1F2937;
+            padding: 0 0.25rem;
+        }
+    </style>
 </head>
-<!-- BOTÃO VOLTAR -->
+
+<!-- VOLTAR -->
 <a href="/register"
    class="fixed top-4 left-4 bg-yellow-400 text-black px-4 py-2 rounded-lg shadow-lg font-semibold
           hover:bg-yellow-300 transition flex items-center gap-2 z-50">
-    <i class="fas fa-arrow-left"></i>
-    Voltar
+    <i class="fas fa-arrow-left"></i> Voltar
 </a>
-
 
 <div class="flex items-center justify-center min-h-screen p-4 bg-gray-900">
     <div class="w-full max-w-md">
+
         <div class="text-center mb-8">
             <div class="w-16 h-16 bg-yellow-400 rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-lg">
                 <i class="fas fa-cut text-black text-2xl"></i>
@@ -34,84 +45,203 @@
         <div class="auth-card rounded-2xl p-8 bg-gray-800 shadow-md">
             <h2 class="text-2xl font-bold mb-6 text-center text-white">Criar conta</h2>
 
-            <form action="/login" method="get" class="space-y-6">
+            <form action="/register/barber" method="POST" class="space-y-6">
+
+                <!-- CPF -->
                 <div class="input-group relative">
-                    <input type="text" name="cpf"  required
-                           class="w-full bg-transparent border-2 border-gray-600 rounded-lg px-3 py-3 text-white focus:border-yellow-400 peer">
-                    <label class="absolute left-3 top-3 text-gray-400 text-sm transition-all
-                        peer-placeholder-shown:top-3 peer-placeholder-shown:text-gray-400 peer-placeholder-shown:text-sm
-                        peer-focus:top-0 peer-focus:text-yellow-400 peer-focus:text-xs">CPF</label>
+                    <input type="text" name="cpf" placeholder=" " required
+                           class="w-full bg-transparent border-2 border-gray-600 rounded-lg px-3 py-3
+                           text-white focus:border-yellow-400 focus:outline-none peer">
+                    <label class="absolute left-3 top-3 text-gray-400 text-sm transition-all">
+                        CPF
+                    </label>
                 </div>
 
+                <!-- Nome -->
                 <div class="input-group relative">
-                    <input type="text" name="name" required
-                           class="w-full bg-transparent border-2 border-gray-600 rounded-lg px-3 py-3 text-white focus:border-yellow-400 peer">
-                    <label class="absolute left-3 top-3 text-gray-400 text-sm transition-all
-                        peer-placeholder-shown:top-3 peer-placeholder-shown:text-gray-400 peer-placeholder-shown:text-sm
-                        peer-focus:top-0 peer-focus:text-yellow-400 peer-focus:text-xs">Nome completo</label>
+                    <input type="text" name="name" placeholder=" " required
+                           class="w-full bg-transparent border-2 border-gray-600 rounded-lg px-3 py-3
+                           text-white focus:border-yellow-400 focus:outline-none peer">
+                    <label class="absolute left-3 top-3 text-gray-400 text-sm transition-all">
+                        Nome completo
+                    </label>
                 </div>
 
+                <!-- CRB -->
                 <div class="input-group relative">
-                    <input type="text" name="crb"
-                           class="w-full bg-transparent border-2 border-gray-600 rounded-lg px-3 py-3 text-white focus:border-yellow-400 peer">
-                    <label class="absolute left-3 top-3 text-gray-400 text-sm transition-all
-                        peer-placeholder-shown:top-3 peer-placeholder-shown:text-gray-400 peer-placeholder-shown:text-sm
-                        peer-focus:top-0 peer-focus:text-yellow-400 peer-focus:text-xs">Registro Profissional (CRB)</label>
+                    <input type="text" name="crb" placeholder=" "
+                           class="w-full bg-transparent border-2 border-gray-600 rounded-lg px-3 py-3
+                           text-white focus:border-yellow-400 focus:outline-none peer">
+                    <label class="absolute left-3 top-3 text-gray-400 text-sm transition-all">
+                        Registro Profissional (CRB)
+                    </label>
                 </div>
 
+                <!-- Experiência -->
                 <div class="input-group relative">
-                    <input type="text" name="experience" required
+                    <input type="text" name="experience" placeholder=" " required
                            inputmode="numeric" pattern="[0-9]+"
-                           class="w-full bg-transparent border-2 border-gray-600 rounded-lg px-3 py-3 text-white focus:border-yellow-400 peer">
-                    <label class="absolute left-3 top-3 text-gray-400 text-sm transition-all
-                peer-placeholder-shown:top-3 peer-placeholder-shown:text-gray-400 peer-placeholder-shown:text-sm
-                peer-focus:top-0 peer-focus:text-yellow-400 peer-focus:text-xs">Anos de experiência</label>
+                           class="w-full bg-transparent border-2 border-gray-600 rounded-lg px-3 py-3
+                           text-white focus:border-yellow-400 focus:outline-none peer">
+                    <label class="absolute left-3 top-3 text-gray-400 text-sm transition-all">
+                        Anos de experiência
+                    </label>
                 </div>
 
+                <!-- Especialidades -->
                 <div class="input-group relative">
-          <textarea name="specialties"  rows="3" required
-                    class="w-full bg-transparent border-2 border-gray-600 rounded-lg px-3 py-3 text-white focus:border-yellow-400 resize-none peer"></textarea>
-                    <label class="absolute left-3 top-3 text-gray-400 text-sm transition-all
-                        peer-placeholder-shown:top-3 peer-placeholder-shown:text-gray-400 peer-placeholder-shown:text-sm
-                        peer-focus:top-0 peer-focus:text-yellow-400 peer-focus:text-xs">Especialidades (separadas por vírgula)</label>
+                    <textarea name="specialties" rows="3" placeholder=" " required
+                              class="w-full bg-transparent border-2 border-gray-600 rounded-lg px-3 py-3
+                              text-white focus:border-yellow-400 resize-none peer"></textarea>
+                    <label class="absolute left-3 top-3 text-gray-400 text-sm transition-all">
+                        Especialidades (separadas por vírgula)
+                    </label>
                 </div>
 
+                <!-- Email -->
                 <div class="input-group relative">
-                    <input type="email" name="email"  required
-                           class="w-full bg-transparent border-2 border-gray-600 rounded-lg px-3 py-3 text-white focus:border-yellow-400 peer">
-                    <label class="absolute left-3 top-3 text-gray-400 text-sm transition-all
-                        peer-placeholder-shown:top-3 peer-placeholder-shown:text-gray-400 peer-placeholder-shown:text-sm
-                        peer-focus:top-0 peer-focus:text-yellow-400 peer-focus:text-xs">E-mail</label>
+                    <input type="email" name="email" placeholder=" " required
+                           class="w-full bg-transparent border-2 border-gray-600 rounded-lg px-3 py-3
+                           text-white focus:border-yellow-400 focus:outline-none peer">
+                    <label class="absolute left-3 top-3 text-gray-400 text-sm transition-all">
+                        E-mail
+                    </label>
                 </div>
 
+                <!-- Telefone -->
                 <div class="input-group relative">
-                    <input type="tel" name="phone"  required
-                           class="w-full bg-transparent border-2 border-gray-600 rounded-lg px-3 py-3 text-white focus:border-yellow-400 peer">
-                    <label class="absolute left-3 top-3 text-gray-400 text-sm transition-all
-                        peer-placeholder-shown:top-3 peer-placeholder-shown:text-gray-400 peer-placeholder-shown:text-sm
-                        peer-focus:top-0 peer-focus:text-yellow-400 peer-focus:text-xs">Telefone</label>
+                    <input type="tel" name="phone" placeholder=" " required
+                           class="w-full bg-transparent border-2 border-gray-600 rounded-lg px-3 py-3
+                           text-white focus:border-yellow-400 focus:outline-none peer">
+                    <label class="absolute left-3 top-3 text-gray-400 text-sm transition-all">
+                        Telefone
+                    </label>
                 </div>
 
+                <!-- Senha -->
                 <div class="input-group relative">
-                    <input type="password" name="password"  required
-                           class="w-full bg-transparent border-2 border-gray-600 rounded-lg px-3 py-3 text-white focus:border-yellow-400 peer">
-                    <label class="absolute left-3 top-3 text-gray-400 text-sm transition-all
-                        peer-placeholder-shown:top-3 peer-placeholder-shown:text-gray-400 peer-placeholder-shown:text-sm
-                        peer-focus:top-0 peer-focus:text-yellow-400 peer-focus:text-xs">Senha</label>
+                    <input type="password" id="password" name="password" placeholder=" " required
+                           class="w-full bg-transparent border-2 border-gray-600 rounded-lg px-3 py-3
+                           text-white focus:border-yellow-400 peer">
+                    <label class="absolute left-3 top-3 text-gray-400 text-sm transition-all">
+                        Senha
+                    </label>
+
+                    <!-- OLHO -->
+                    <i id="togglePass"
+                       class="fas fa-eye absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 cursor-pointer"></i>
                 </div>
 
+                <!-- CONFIRMAR SENHA -->
                 <div class="input-group relative">
-                    <input type="password" name="confirm_password"  required
-                           class="w-full bg-transparent border-2 border-gray-600 rounded-lg px-3 py-3 text-white focus:border-yellow-400 peer">
-                    <label class="absolute left-3 top-3 text-gray-400 text-sm transition-all
-                        peer-placeholder-shown:top-3 peer-placeholder-shown:text-gray-400 peer-placeholder-shown:text-sm
-                        peer-focus:top-0 peer-focus:text-yellow-400 peer-focus:text-xs">Confirmar senha</label>
+                    <input type="password" id="confirm_password" name="confirm_password" placeholder=" " required
+                           class="w-full bg-transparent border-2 border-gray-600 rounded-lg px-3 py-3
+                           text-white focus:border-yellow-400 peer">
+                    <label class="absolute left-3 top-3 text-gray-400 text-sm transition-all">
+                        Confirmar senha
+                    </label>
+
+                    <!-- OLHO -->
+                    <i id="toggleConfirm"
+                       class="fas fa-eye absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 cursor-pointer"></i>
                 </div>
 
-                <button type="submit" class="w-full bg-gradient-to-r from-yellow-400 to-yellow-300 text-black py-3 rounded-lg font-semibold hover:opacity-90 transition-opacity">
+                <!-- SENHA FORTE -->
+                <div id="strengthBox" class="bg-gray-700/50 p-4 rounded-xl border border-gray-600 hidden">
+                    <p class="text-gray-300 text-sm mb-3 font-semibold flex items-center gap-2">
+                        <i class="fas fa-shield-alt text-yellow-400"></i>
+                        Requisitos da senha
+                    </p>
+
+                    <div class="h-2 w-full bg-gray-600 rounded-full overflow-hidden mb-4">
+                        <div id="strengthBar" class="h-full bg-red-500 transition-all"></div>
+                    </div>
+
+                    <ul class="text-sm space-y-1">
+                        <li id="req_len" class="text-red-400 flex gap-2 items-center">
+                            <i class="fas fa-times"></i> Mínimo 8 caracteres
+                        </li>
+                        <li id="req_upper" class="text-red-400 flex gap-2 items-center">
+                            <i class="fas fa-times"></i> Uma letra maiúscula (A-Z)
+                        </li>
+                        <li id="req_lower" class="text-red-400 flex gap-2 items-center">
+                            <i class="fas fa-times"></i> Uma letra minúscula (a-z)
+                        </li>
+                        <li id="req_num" class="text-red-400 flex gap-2 items-center">
+                            <i class="fas fa-times"></i> Um número (0-9)
+                        </li>
+                        <li id="req_sym" class="text-red-400 flex gap-2 items-center">
+                            <i class="fas fa-times"></i> Um símbolo (@ # $ % ! & *)
+                        </li>
+                    </ul>
+                </div>
+
+                <button type="submit"
+                        class="w-full bg-yellow-400 text-black font-semibold py-3 rounded-lg
+                        hover:bg-yellow-300 transition shadow-lg">
                     Criar conta
                 </button>
+
             </form>
         </div>
     </div>
 </div>
+
+<script>
+    const pwd = document.getElementById("password");
+    const box = document.getElementById("strengthBox");
+    const bar = document.getElementById("strengthBar");
+
+    const req_len = document.getElementById("req_len");
+    const req_upper = document.getElementById("req_upper");
+    const req_lower = document.getElementById("req_lower");
+    const req_num = document.getElementById("req_num");
+    const req_sym = document.getElementById("req_sym");
+
+    /* Mostrar/Ocultar senha */
+    const togglePass = document.getElementById("togglePass");
+    togglePass.addEventListener("click", () => {
+        pwd.type = pwd.type === "password" ? "text" : "password";
+        togglePass.classList.toggle("fa-eye");
+        togglePass.classList.toggle("fa-eye-slash");
+    });
+
+    const confirmPwd = document.getElementById("confirm_password");
+    const toggleConfirm = document.getElementById("toggleConfirm");
+    toggleConfirm.addEventListener("click", () => {
+        confirmPwd.type = confirmPwd.type === "password" ? "text" : "password";
+        toggleConfirm.classList.toggle("fa-eye");
+        toggleConfirm.classList.toggle("fa-eye-slash");
+    });
+
+    /* Verificação da força da senha */
+    function setReq(el, ok) {
+        el.className = ok ? "text-green-400 flex gap-2 items-center" : "text-red-400 flex gap-2 items-center";
+        el.innerHTML = ok
+            ? '<i class="fas fa-check"></i>' + el.textContent.trim()
+            : '<i class="fas fa-times"></i>' + el.textContent.trim();
+    }
+
+    pwd.addEventListener("input", () => {
+        const v = pwd.value;
+        box.classList.remove("hidden");
+
+        const r_len = v.length >= 8;
+        const r_upper = /[A-Z]/.test(v);
+        const r_lower = /[a-z]/.test(v);
+        const r_num = /\d/.test(v);
+        const r_sym = /[\W_]/.test(v);
+
+        setReq(req_len, r_len);
+        setReq(req_upper, r_upper);
+        setReq(req_lower, r_lower);
+        setReq(req_num, r_num);
+        setReq(req_sym, r_sym);
+
+        const score = [r_len, r_upper, r_lower, r_num, r_sym].filter(Boolean).length;
+
+        const colors = ["red", "orange", "yellow", "yellow", "green"];
+        bar.style.width = (score * 20) + "%";
+        bar.className = "h-full transition-all bg-" + colors[score - 1] + "-500";
+    });
+</script>

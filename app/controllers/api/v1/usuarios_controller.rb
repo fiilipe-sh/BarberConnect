@@ -1,6 +1,5 @@
 class Api::V1::UsuariosController < ApplicationController
-
-  #protect_from_forgery with: :null_session
+  # protect_from_forgery with: :null_session
   def index
     @usuarios = ClienteCadastro.all
     render json: @usuarios
@@ -20,7 +19,6 @@ class Api::V1::UsuariosController < ApplicationController
     else
       render json: @usuarios.errors, status: :unprocessable_entity
     end
-
   end
 
   def update
@@ -31,8 +29,6 @@ class Api::V1::UsuariosController < ApplicationController
     else
       render json: @usuarios.errors, status: :unprocessable_entity
     end
-
-
   end
 
   def destroy
@@ -47,12 +43,6 @@ class Api::V1::UsuariosController < ApplicationController
 
   private
   def cliente_params
-
     params.require(:cliente_cadastro).permit(:cpf, :gmail, :telefone, :senha_hash, :nome)
   end
-
-
-
-
-
 end

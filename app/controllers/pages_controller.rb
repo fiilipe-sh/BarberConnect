@@ -10,5 +10,4 @@ class PagesController < ApplicationController
 
   def termos
   end
-
 end

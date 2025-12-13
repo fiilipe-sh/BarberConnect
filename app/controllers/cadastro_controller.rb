@@ -10,7 +10,4 @@ class CadastroController < ApplicationController
 
   def cadastrar_barbearia
   end
-
-
-
 end

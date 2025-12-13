@@ -1,6 +1,5 @@
 class Api::V1::FuncionariosController < ApplicationController
-
-  #protect_from_forgery with: :null_session
+    # protect_from_forgery with: :null_session
     def index
       @fucionarios = FuncionarioBarbearia.all
       render json: @fucionarios
@@ -20,7 +19,6 @@ class Api::V1::FuncionariosController < ApplicationController
       else
         render json: @fucionarios.errors, status: :unprocessable_entity
       end
-
     end
 
     def update
@@ -31,8 +29,6 @@ class Api::V1::FuncionariosController < ApplicationController
       else
         render json: @fucionarios.errors, status: :unprocessable_entity
       end
-
-
     end
 
     def destroy
@@ -47,12 +43,6 @@ class Api::V1::FuncionariosController < ApplicationController
 
     private
     def cliente_params
-
       params.require(:funcionario_barbearia).permit(:nome_do_barbeiro)
     end
-
-
-
-
-
-  end
+end

@@ -19,7 +19,6 @@ class Api::V1::BarbeariasController < ApplicationController
       else
         render json: @barbearias.errors, status: :unprocessable_entity
       end
-
     end
 
     def update
@@ -30,8 +29,6 @@ class Api::V1::BarbeariasController < ApplicationController
       else
         render json: @barbearias.errors, status: :unprocessable_entity
       end
-
-
     end
 
     def destroy
@@ -46,13 +43,6 @@ class Api::V1::BarbeariasController < ApplicationController
 
     private
     def cliente_params
-
       params.require(:informacao_barbearia).permit(:nome_completo_gerente, :nome_da_barbearia, :foto_de_perfil_barbearia, :descricao_da_barbearia, :endereco_da_barbearia, :telefone_da_barbearia, :comodidades_da_barbearia, :horario_de_abertura, :horario_de_fechamento, :preco_maximo, :preco_minimo)
     end
-
-
-
-
-
 end
-

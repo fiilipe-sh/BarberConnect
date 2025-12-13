@@ -4,5 +4,4 @@ class AutenticacaoController < ApplicationController
 
   def recuperar_senha
   end
-
 end
